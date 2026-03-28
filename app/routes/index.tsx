@@ -1,5 +1,9 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useState, useEffect, useCallback } from "react";
+import {
+  createFileRoute,
+  useRouter,
+  useNavigate,
+} from "@tanstack/react-router";
+import { useState, useEffect, useCallback, useRef } from "react";
 import type { Entry } from "@prisma/client";
 import { addEntry, getEntries } from "../server/entries";
 import { getOrCreateUser } from "../server/users";
@@ -13,9 +17,13 @@ import {
 } from "../server/dogs";
 import { formatDate } from "~/lib/utils";
 import { useUser } from "~/lib/user-context";
-import { useActiveDog, type DogOption } from "~/lib/dog-context";
+import type { DogOption } from "~/lib/dog-context";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>) => {
+    const n = Number(search.dogId);
+    return { dogId: Number.isNaN(n) || n <= 0 ? undefined : n };
+  },
   component: HomePage,
 });
 
@@ -382,8 +390,9 @@ function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
 
 function HomePage() {
   const router = useRouter();
+  const navigate = useNavigate({ from: "/" });
+  const { dogId } = Route.useSearch();
   const { userId, userName, clearUser } = useUser();
-  const { activeDog, setActiveDog } = useActiveDog();
 
   const [dogs, setDogs] = useState<DogOption[]>([]);
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -393,36 +402,58 @@ function HomePage() {
   const [showMembers, setShowMembers] = useState(false);
   const [loadingDogs, setLoadingDogs] = useState(false);
 
+  // Track whether we've already performed the initial URL dog redirect
+  const initialRedirectDone = useRef(false);
+
+  // Derive activeDog from URL param + dogs list
+  const activeDog = dogs.find((d) => d.id === dogId) ?? null;
+
   // Load dogs whenever userId changes
   const loadDogs = useCallback(async () => {
     if (!userId) return;
+    initialRedirectDone.current = false;
     setLoadingDogs(true);
     try {
       const data = await getDogsForUser({ data: { userId } });
-      const dogList = data as DogOption[];
-      setDogs(dogList);
-      // Auto-select active dog: keep existing if still valid, else first
-      setActiveDog((currentActiveDog) => {
-        const still = dogList.find((d) => d.id === currentActiveDog?.id);
-        if (still) return still;
-        return dogList[0] ?? null;
-      });
+      setDogs(data as DogOption[]);
     } finally {
       setLoadingDogs(false);
     }
-  }, [userId, setActiveDog]);
+  }, [userId]);
 
   useEffect(() => {
     void loadDogs();
   }, [loadDogs]);
 
-  // Load entries whenever activeDog changes
+  // After dogs load: validate URL dogId access and set a default if needed
+  useEffect(() => {
+    if (loadingDogs || !userId || dogs.length === 0) return;
+    if (dogId != null) {
+      const hasAccess = dogs.some((d) => d.id === dogId);
+      if (!hasAccess) {
+        void navigate({
+          to: "/",
+          search: { dogId: dogs[0].id },
+          replace: true,
+        });
+      }
+    } else if (!initialRedirectDone.current) {
+      // No dogId in URL — default to first dog (run only once per dog load)
+      initialRedirectDone.current = true;
+      void navigate({
+        to: "/",
+        search: { dogId: dogs[0].id },
+        replace: true,
+      });
+    }
+  }, [dogs, dogId, loadingDogs, userId, navigate]);
+
+  // Load entries whenever dogId changes
   const loadEntries = useCallback(async () => {
-    const data = await getEntries({
-      data: activeDog ? { dogId: activeDog.id } : undefined,
-    });
+    if (dogId == null) return;
+    const data = await getEntries({ data: { dogId } });
     setEntries(data as Entry[]);
-  }, [activeDog]);
+  }, [dogId]);
 
   useEffect(() => {
     void loadEntries();
@@ -449,7 +480,11 @@ function HomePage() {
   function handleDogCreated(dog: DogOption) {
     setShowCreateDog(false);
     setDogs((prev) => [...prev, dog]);
-    setActiveDog(dog);
+    void navigate({ to: "/", search: { dogId: dog.id } });
+  }
+
+  function handleSelectDog(dog: DogOption) {
+    void navigate({ to: "/", search: { dogId: dog.id } });
   }
 
   // Show onboarding if no user
@@ -478,14 +513,14 @@ function HomePage() {
       <DogSelector
         dogs={dogs}
         activeDog={activeDog}
-        onSelect={setActiveDog}
+        onSelect={handleSelectDog}
         onCreateNew={() => setShowCreateDog(true)}
         userName={userName ?? ""}
         onSignOut={() => {
           clearUser();
-          setActiveDog(null);
           setDogs([]);
           setEntries([]);
+          void navigate({ to: "/", search: {}, replace: true });
         }}
       />
 
