@@ -48,14 +48,14 @@ export function JoinDogModal({ userId, onJoined, onClose }: JoinDogModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors"
+              className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || code.length !== 8}
-              className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
+              className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
             >
               {submitting ? 'Joining…' : 'Join'}
             </button>

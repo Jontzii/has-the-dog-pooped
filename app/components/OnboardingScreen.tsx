@@ -26,7 +26,7 @@ export function OnboardingScreen() {
         <button
           onClick={() => void handleGoogleSignIn()}
           disabled={loading}
-          className="w-full flex items-center justify-center gap-3 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 rounded-xl px-4 py-3 font-semibold transition-colors"
+          className="w-full flex items-center justify-center gap-3 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 rounded-xl px-4 py-3 font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
         >
           {!loading && (
             <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
