@@ -12,8 +12,19 @@ datasource db {
 model User {
   id        Int       @id @default(autoincrement())
   name      String
+  email     String?   @unique
+  googleId  String?   @unique
+  picture   String?
   createdAt DateTime  @default(now())
   dogs      DogUser[]
+  sessions  Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    Int
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Dog {

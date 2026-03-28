@@ -20,7 +20,7 @@ function DashboardPage() {
   const router = useRouter();
   const navigate = useNavigate({ from: '/dashboard/$dogId' });
   const { dogId } = Route.useParams();
-  const { userId, userName, hydrated, clearUser } = useUser();
+  const { userId, userName, userPicture, hydrated, clearUser } = useUser();
 
   const [dogs, setDogs] = useState<DogOption[]>([]);
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -142,8 +142,9 @@ function DashboardPage() {
         onSelect={handleSelectDog}
         onCreateNew={() => setShowCreateDog(true)}
         userName={userName ?? ''}
-        onSignOut={() => {
-          clearUser();
+        userPicture={userPicture}
+        onSignOut={async () => {
+          await clearUser();
           setDogs([]);
           setEntries([]);
           void navigate({ to: '/', replace: true });
