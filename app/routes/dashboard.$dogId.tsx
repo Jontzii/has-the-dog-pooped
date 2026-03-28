@@ -142,7 +142,12 @@ function DashboardPage() {
       {activeDog ? (
         <>
           <DogHeader dog={activeDog} onOpenMembers={() => setShowMembers(true)} />
-          <LogEventForm note={note} onNoteChange={setNote} onLog={(type) => void handleAdd(type)} submitting={submitting} />
+          <LogEventForm
+            note={note}
+            onNoteChange={setNote}
+            onLog={(type) => void handleAdd(type)}
+            submitting={submitting}
+          />
           <EntryList entries={entries} />
         </>
       ) : (
