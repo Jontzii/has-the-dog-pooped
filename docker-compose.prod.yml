@@ -13,6 +13,8 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
+      # DATABASE_URL is constructed automatically from POSTGRES_PASSWORD.
+      # Do NOT set DATABASE_URL separately in .env — the compose file builds it.
       DATABASE_URL: "postgresql://htdp_user:${POSTGRES_PASSWORD}@db:5432/htdp"
       GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID}"
       GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET}"

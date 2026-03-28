@@ -28,6 +28,13 @@ ENV NODE_ENV=production
 # Copy the Nitro server output (self-contained bundle)
 COPY --from=builder /app/.output ./.output
 
+# Include Prisma files so `prisma db push` can be run from this container
+COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/prisma.config.ts ./
+COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
+COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
+
 EXPOSE 3000
 
 CMD ["node", ".output/server/index.mjs"]

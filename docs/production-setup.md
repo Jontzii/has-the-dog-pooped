@@ -137,14 +137,11 @@ APP_URL=https://htdp.jontzi.com
 
 # Generate a strong password for the database
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
-
-# The DATABASE_URL is set automatically in docker-compose.prod.yml,
-# but if needed externally:
-DATABASE_URL=postgresql://htdp_user:${POSTGRES_PASSWORD}@db:5432/htdp
 ```
 
 > **Important:** Add `POSTGRES_PASSWORD` to your `.env` file. The Docker
-> Compose file reads it from there.
+> Compose file reads it and constructs `DATABASE_URL` automatically — you do
+> not need to set `DATABASE_URL` yourself.
 
 ### 7. Set Up Nginx
 
@@ -168,6 +165,8 @@ sudo nginx -t
 sudo mkdir -p /var/www/certbot
 
 # Obtain the certificate
+# Replace your-email@example.com with your actual email address.
+# Let's Encrypt sends certificate expiry reminders to this address.
 sudo certbot certonly \
   --webroot \
   -w /var/www/certbot \
@@ -190,7 +189,8 @@ sudo systemctl list-timers | grep certbot
 Add a post-renewal hook to reload Nginx when certificates are renewed:
 
 ```bash
-echo 'nginx -s reload' | sudo tee /etc/letsencrypt/renewal-hooks/post/reload-nginx.sh
+echo '#!/bin/bash
+systemctl reload nginx' | sudo tee /etc/letsencrypt/renewal-hooks/post/reload-nginx.sh
 sudo chmod +x /etc/letsencrypt/renewal-hooks/post/reload-nginx.sh
 ```
 
@@ -266,7 +266,7 @@ sudo journalctl -u nginx -f
 Create a script at `/opt/htdp/scripts/backup-db.sh`:
 
 ```bash
-#!/usr/bin/env bash
+#!/bin/bash
 set -euo pipefail
 
 BACKUP_DIR="/opt/htdp/backups"
