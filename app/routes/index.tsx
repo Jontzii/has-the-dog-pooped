@@ -2,18 +2,12 @@ import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import type { Entry } from "@prisma/client";
 import { addEntry, getEntries } from "../server/entries";
+import { formatDate } from "~/lib/utils";
 
 export const Route = createFileRoute("/")({
   loader: () => getEntries(),
   component: HomePage,
 });
-
-function formatDate(date: Date | string) {
-  return new Date(date).toLocaleString(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
-}
 
 function HomePage() {
   const entries = Route.useLoaderData();
