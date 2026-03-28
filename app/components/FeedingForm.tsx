@@ -53,6 +53,9 @@ export function FeedingForm({ onSubmit, submitting }: FeedingFormProps) {
     setErrors({});
   }
 
+  const amountNum = Number(amountStr);
+  const isFormValid = amountStr !== '' && !isNaN(amountNum) && amountNum > 0 && givenAt !== '';
+
   return (
     <section className="bg-white rounded-2xl shadow p-6 mb-8">
       <h2 className="text-lg font-semibold mb-4">Log Feeding</h2>
@@ -123,8 +126,8 @@ export function FeedingForm({ onSubmit, submitting }: FeedingFormProps) {
 
           <button
             type="submit"
-            disabled={submitting}
-            className="bg-green-500 hover:bg-green-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-3 transition-colors"
+            disabled={submitting || !isFormValid}
+            className="bg-green-500 hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-xl px-4 py-3 transition-colors"
           >
             {submitting ? 'Logging…' : '🍖 Log Feeding'}
           </button>
