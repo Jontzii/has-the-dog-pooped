@@ -109,12 +109,7 @@ function DashboardPage() {
     }
   }
 
-  async function handleAddFeeding(data: {
-    amountGrams: number;
-    foodType: FoodType;
-    note?: string;
-    givenAt: string;
-  }) {
+  async function handleAddFeeding(data: { amountGrams: number; foodType: FoodType; note?: string; givenAt: string }) {
     if (!activeDog || !userId) return;
     setSubmitting(true);
     try {
