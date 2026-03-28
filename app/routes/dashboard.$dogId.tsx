@@ -1,4 +1,8 @@
-import { createFileRoute, useRouter, useNavigate } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  useRouter,
+  useNavigate,
+} from "@tanstack/react-router";
 import { useState, useEffect, useCallback } from "react";
 import type { Entry } from "@prisma/client";
 import { addEntry, getEntries } from "../server/entries";
@@ -54,7 +58,7 @@ function DogSelector({
           >
             {dogs.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.name} {d.role === "ADMIN" ? "⭐" : ""}
+                {d.name}
               </option>
             ))}
           </select>
@@ -238,9 +242,7 @@ function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
         className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold mb-4">
-          👥 Members of {dog.name}
-        </h2>
+        <h2 className="text-lg font-semibold mb-4">👥 Members of {dog.name}</h2>
 
         {loading ? (
           <p className="text-gray-400 text-sm text-center py-4">Loading…</p>
