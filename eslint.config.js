@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+import prettier from "eslint-config-prettier";
 
 export default tseslint.config(
   {
@@ -24,4 +25,5 @@ export default tseslint.config(
       "react-hooks/exhaustive-deps": "warn",
     },
   },
+  prettier,
 );

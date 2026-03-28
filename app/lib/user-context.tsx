@@ -50,7 +50,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <UserContext.Provider value={{ userId, userName, hydrated, setUser, clearUser }}>
+    <UserContext.Provider
+      value={{ userId, userName, hydrated, setUser, clearUser }}
+    >
       {children}
     </UserContext.Provider>
   );

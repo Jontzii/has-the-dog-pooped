@@ -18,9 +18,7 @@ export const getDogsForUser = createServerFn({ method: "GET" })
   });
 
 export const createDog = createServerFn({ method: "POST" })
-  .inputValidator(
-    (data: unknown) => data as { name: string; userId: number }
-  )
+  .inputValidator((data: unknown) => data as { name: string; userId: number })
   .handler(async ({ data }) => {
     const dog = await prisma.dog.create({
       data: {
@@ -45,7 +43,7 @@ export const getDogMembers = createServerFn({ method: "GET" })
 export const addDogMember = createServerFn({ method: "POST" })
   .inputValidator(
     (data: unknown) =>
-      data as { dogId: string; userName: string; actingUserId: number }
+      data as { dogId: string; userName: string; actingUserId: number },
   )
   .handler(async ({ data }) => {
     // Only admins can add members
@@ -80,7 +78,7 @@ export const removeDogMember = createServerFn({ method: "POST" })
         dogId: string;
         targetUserId: number;
         actingUserId: number;
-      }
+      },
   )
   .handler(async ({ data }) => {
     // Only admins can remove members (or users can remove themselves)
@@ -106,7 +104,7 @@ export const removeDogMember = createServerFn({ method: "POST" })
       });
       if (adminCount <= 1) {
         throw new Error(
-          "Cannot remove the last admin. Transfer admin rights first."
+          "Cannot remove the last admin. Transfer admin rights first.",
         );
       }
     }
@@ -126,7 +124,7 @@ export const updateMemberRole = createServerFn({ method: "POST" })
         targetUserId: number;
         role: "ADMIN" | "MEMBER";
         actingUserId: number;
-      }
+      },
   )
   .handler(async ({ data }) => {
     // Only admins can change roles
@@ -146,7 +144,7 @@ export const updateMemberRole = createServerFn({ method: "POST" })
       });
       if (adminCount <= 1) {
         throw new Error(
-          "Cannot downgrade the last admin. Assign another admin first."
+          "Cannot downgrade the last admin. Assign another admin first.",
         );
       }
     }
