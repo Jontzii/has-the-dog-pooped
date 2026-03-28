@@ -22,7 +22,7 @@ export async function validateSession(token: string) {
   });
   if (!session) return null;
   if (session.expiresAt < new Date()) {
-    await prisma.session.delete({ where: { id: token } }).catch(() => undefined);
+    await deleteSession(token);
     return null;
   }
   return session.user;
@@ -34,10 +34,5 @@ export async function deleteSession(token: string): Promise<void> {
 
 export function serializeSessionCookie(token: string): string {
   const maxAge = SESSION_DURATION_MS / 1000;
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-  return `${SESSION_COOKIE_NAME}=${token}; HttpOnly; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
-}
-
-export function clearSessionCookie(): string {
-  return `${SESSION_COOKIE_NAME}=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax`;
+  return `${SESSION_COOKIE_NAME}=${token}; HttpOnly; Secure; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
 }

@@ -10,14 +10,29 @@ interface DogSelectorProps {
   onSignOut: () => void;
 }
 
-export function DogSelector({ dogs, activeDog, onSelect, onCreateNew, userName, userPicture, onSignOut }: DogSelectorProps) {
+export function DogSelector({
+  dogs,
+  activeDog,
+  onSelect,
+  onCreateNew,
+  userName,
+  userPicture,
+  onSignOut,
+}: DogSelectorProps) {
   return (
     <div className="flex items-center gap-2 mb-8 flex-wrap">
       <span className="flex items-center gap-2 text-sm text-gray-500 shrink-0">
         {userPicture && (
-          <img src={userPicture} alt={userName} className="w-6 h-6 rounded-full object-cover" referrerPolicy="no-referrer" />
+          <img
+            src={userPicture}
+            alt={userName}
+            className="w-6 h-6 rounded-full object-cover"
+            referrerPolicy="no-referrer"
+          />
         )}
-        Hi, <strong>{userName}</strong>!
+        <span className="gap-0">
+          Hi, <strong>{userName}</strong>!
+        </span>
       </span>
       <div className="flex-1 flex items-center gap-2 flex-wrap">
         {dogs.length > 0 ? (
