@@ -1,0 +1,100 @@
+import { useState } from 'react';
+import type { PoopType } from '~/server/poop';
+
+interface PoopFormProps {
+  onSubmit: (data: { poopType: PoopType; note?: string; occurredAt: string }) => void;
+  submitting: boolean;
+}
+
+export const POOP_TYPE_LABELS: Record<PoopType, string> = {
+  firm_normal: 'Firm/Normal',
+  soft_runny: 'Soft/Runny',
+  diarrhea: 'Diarrhea',
+  hard_constipated: 'Hard/Constipated',
+};
+
+function toLocalTimeValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+export function PoopForm({ onSubmit, submitting }: PoopFormProps) {
+  const [poopType, setPoopType] = useState<PoopType>('firm_normal');
+  const [note, setNote] = useState('');
+  const [time, setTime] = useState(() => toLocalTimeValue(new Date()));
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const today = new Date();
+    const [hours, minutes] = time.split(':').map(Number);
+    today.setHours(hours ?? 0, minutes ?? 0, 0, 0);
+    onSubmit({
+      poopType,
+      note: note.trim() || undefined,
+      occurredAt: today.toISOString(),
+    });
+    setNote('');
+    setTime(toLocalTimeValue(new Date()));
+  }
+
+  return (
+    <section className="bg-white rounded-2xl shadow p-6 mb-8">
+      <h2 className="text-lg font-semibold mb-4">Log Poop</h2>
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="flex flex-col gap-4">
+          {/* Time of event */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Time <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="time"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+              required
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          {/* Poop Type */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Type <span className="text-red-500">*</span>
+            </label>
+            <select
+              value={poopType}
+              onChange={(e) => setPoopType(e.target.value as PoopType)}
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white"
+            >
+              {(Object.keys(POOP_TYPE_LABELS) as PoopType[]).map((key) => (
+                <option key={key} value={key}>
+                  {POOP_TYPE_LABELS[key]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Notes */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Notes (optional)</label>
+            <input
+              type="text"
+              placeholder="e.g. contains grass, unusual color…"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting || !time}
+            className="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-xl px-4 py-3 transition-colors"
+          >
+            {submitting ? 'Logging…' : '💩 Log Poop'}
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+}

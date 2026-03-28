@@ -19,6 +19,7 @@ model User {
   dogs           DogUser[]
   sessions       Session[]
   feedingEntries FeedingEntry[]
+  poopEntries    PoopEntry[]
 }
 
 model Session {
@@ -36,6 +37,7 @@ model Dog {
   entries        Entry[]
   invites        DogInvite[]
   feedingEntries FeedingEntry[]
+  poopEntries    PoopEntry[]
 }
 
 model DogInvite {
@@ -80,4 +82,16 @@ model FeedingEntry {
   createdAt   DateTime @default(now())
   dog         Dog?     @relation(fields: [dogId], references: [id])
   user        User     @relation(fields: [userId], references: [id])
+}
+
+model PoopEntry {
+  id         Int      @id @default(autoincrement())
+  dogId      String?
+  userId     Int
+  poopType   String   // "firm_normal" | "soft_runny" | "diarrhea" | "hard_constipated"
+  note       String?
+  occurredAt  DateTime @default(now())
+  createdAt  DateTime @default(now())
+  dog        Dog?     @relation(fields: [dogId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
 }

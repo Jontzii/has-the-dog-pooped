@@ -1,16 +1,16 @@
-import { createFileRoute, useRouter, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useState, useEffect, useCallback } from 'react';
-import type { Entry } from '@prisma/client';
-import { addEntry, getEntries } from '../server/entries';
 import { addFeedingEntry } from '../server/feeding';
 import type { FoodType } from '../server/feeding';
+import { addPoopEntry } from '../server/poop';
+import type { PoopType } from '../server/poop';
 import { getDogsForUser } from '../server/dogs';
 import { useUser } from '~/lib/user-context';
 import type { DogOption } from '~/lib/dog-context';
 import { DogSelector } from '~/components/DogSelector';
 import { DogHeader } from '~/components/DogHeader';
-import { LogEventForm } from '~/components/LogEventForm';
-import { EntryList } from '~/components/EntryList';
+import { PoopForm } from '~/components/PoopForm';
+import { PoopList } from '~/components/PoopList';
 import { FeedingForm } from '~/components/FeedingForm';
 import { FeedingList } from '~/components/FeedingList';
 import { CreateDogModal } from '~/components/CreateDogModal';
@@ -27,21 +27,19 @@ export const Route = createFileRoute('/dashboard/$dogId')({
 });
 
 function DashboardPage() {
-  const router = useRouter();
   const navigate = useNavigate({ from: '/dashboard/$dogId' });
   const { dogId } = Route.useParams();
   const { tab } = Route.useSearch();
   const { userId, hydrated, clearUser } = useUser();
 
   const [dogs, setDogs] = useState<DogOption[]>([]);
-  const [entries, setEntries] = useState<Entry[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const [note, setNote] = useState('');
   const [showCreateDog, setShowCreateDog] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showJoinDog, setShowJoinDog] = useState(false);
   const [loadingDogs, setLoadingDogs] = useState(false);
   const [feedingRefreshKey, setFeedingRefreshKey] = useState(0);
+  const [poopRefreshKey, setPoopRefreshKey] = useState(0);
 
   // Redirect to onboarding once we know user is not authenticated
   useEffect(() => {
@@ -79,31 +77,22 @@ function DashboardPage() {
     }
   }, [dogs, dogId, loadingDogs, userId, navigate]);
 
-  // Load entries whenever dogId changes
-  const loadEntries = useCallback(async () => {
-    const data = await getEntries({ data: { dogId } });
-    setEntries(data as Entry[]);
-  }, [dogId]);
-
-  useEffect(() => {
-    void loadEntries();
-  }, [loadEntries]);
-
   const activeDog = dogs.find((d) => d.id === dogId) ?? null;
 
-  async function handleAdd(type: 'poop' | 'feed') {
+  async function handleAddPoop(data: { poopType: PoopType; note?: string; occurredAt: string }) {
+    if (!activeDog || !userId) return;
     setSubmitting(true);
     try {
-      await addEntry({
+      await addPoopEntry({
         data: {
-          type,
-          note: note.trim() || undefined,
-          dogId: activeDog?.id,
+          dogId: activeDog.id,
+          userId,
+          poopType: data.poopType,
+          note: data.note,
+          occurredAt: data.occurredAt,
         },
       });
-      setNote('');
-      await router.invalidate();
-      await loadEntries();
+      setPoopRefreshKey((k) => k + 1);
     } finally {
       setSubmitting(false);
     }
@@ -184,7 +173,6 @@ function DashboardPage() {
         onSignOut={async () => {
           await clearUser();
           setDogs([]);
-          setEntries([]);
           void navigate({ to: '/', replace: true });
         }}
       />
@@ -215,13 +203,8 @@ function DashboardPage() {
 
           {tab === 'poop' ? (
             <>
-              <LogEventForm
-                note={note}
-                onNoteChange={setNote}
-                onLog={(type) => void handleAdd(type)}
-                submitting={submitting}
-              />
-              <EntryList entries={entries} />
+              <PoopForm onSubmit={(data) => void handleAddPoop(data)} submitting={submitting} />
+              <PoopList dogId={dogId} refreshKey={poopRefreshKey} />
             </>
           ) : (
             <>
