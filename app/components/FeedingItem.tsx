@@ -65,7 +65,10 @@ export function FeedingItem({ entry, onDelete }: FeedingItemProps) {
           {deleteError && <p className="text-xs text-red-600 mb-2">{deleteError}</p>}
           <div className="flex gap-2">
             <button
-              onClick={() => { setConfirmDelete(false); setDeleteError(''); }}
+              onClick={() => {
+                setConfirmDelete(false);
+                setDeleteError('');
+              }}
               disabled={deleting}
               className="flex-1 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 font-medium rounded-lg px-3 py-1.5 text-xs transition-colors"
             >
