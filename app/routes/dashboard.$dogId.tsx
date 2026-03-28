@@ -10,7 +10,7 @@ import { DogHeader } from '~/components/DogHeader';
 import { LogEventForm } from '~/components/LogEventForm';
 import { EntryList } from '~/components/EntryList';
 import { CreateDogModal } from '~/components/CreateDogModal';
-import { MembersPanel } from '~/components/MembersPanel';
+import { SettingsPanel } from '~/components/SettingsPanel';
 
 export const Route = createFileRoute('/dashboard/$dogId')({
   component: DashboardPage,
@@ -27,7 +27,7 @@ function DashboardPage() {
   const [submitting, setSubmitting] = useState(false);
   const [note, setNote] = useState('');
   const [showCreateDog, setShowCreateDog] = useState(false);
-  const [showMembers, setShowMembers] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [loadingDogs, setLoadingDogs] = useState(false);
 
   // Redirect to onboarding once we know user is not authenticated
@@ -97,7 +97,7 @@ function DashboardPage() {
   }
 
   function handleDogDeleted() {
-    setShowMembers(false);
+    setShowSettings(false);
     const remaining = dogs.filter((d) => d.id !== dogId);
     setDogs(remaining);
     if (remaining.length > 0) {
@@ -152,7 +152,7 @@ function DashboardPage() {
 
       {activeDog ? (
         <>
-          <DogHeader dog={activeDog} onOpenMembers={() => setShowMembers(true)} />
+          <DogHeader dog={activeDog} onOpenSettings={() => setShowSettings(true)} />
           <LogEventForm
             note={note}
             onNoteChange={setNote}
@@ -177,8 +177,8 @@ function DashboardPage() {
         <CreateDogModal userId={userId} onCreated={handleDogCreated} onClose={() => setShowCreateDog(false)} />
       )}
 
-      {showMembers && activeDog && userId && (
-        <MembersPanel dog={activeDog} userId={userId} onClose={() => setShowMembers(false)} onDogDeleted={handleDogDeleted} />
+      {showSettings && activeDog && userId && (
+        <SettingsPanel dog={activeDog} userId={userId} onClose={() => setShowSettings(false)} onDogDeleted={handleDogDeleted} />
       )}
     </main>
   );
