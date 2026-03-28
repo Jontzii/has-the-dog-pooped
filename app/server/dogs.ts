@@ -1,39 +1,37 @@
-import { createServerFn } from "@tanstack/react-start";
-import type { Dog } from "@prisma/client";
-import { prisma } from "../lib/prisma";
+import { createServerFn } from '@tanstack/react-start';
+import type { Dog } from '@prisma/client';
+import { prisma } from '../lib/prisma';
 
 export interface DogWithRole extends Dog {
   role: string;
 }
 
-export const getDogsForUser = createServerFn({ method: "GET" })
+export const getDogsForUser = createServerFn({ method: 'GET' })
   .inputValidator((data: unknown) => data as { userId: number })
   .handler(async ({ data }): Promise<DogWithRole[]> => {
     const dogUsers = await prisma.dogUser.findMany({
       where: { userId: data.userId },
       include: { dog: true },
-      orderBy: { dog: { createdAt: "asc" } },
+      orderBy: { dog: { createdAt: 'asc' } },
     });
     return dogUsers.map((du) => ({ ...du.dog, role: du.role }));
   });
 
-export const createDog = createServerFn({ method: "POST" })
-  .inputValidator(
-    (data: unknown) => data as { name: string; userId: number }
-  )
+export const createDog = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => data as { name: string; userId: number })
   .handler(async ({ data }) => {
     const dog = await prisma.dog.create({
       data: {
         name: data.name.trim(),
         users: {
-          create: { userId: data.userId, role: "ADMIN" },
+          create: { userId: data.userId, role: 'ADMIN' },
         },
       },
     });
     return dog;
   });
 
-export const getDogMembers = createServerFn({ method: "GET" })
+export const getDogMembers = createServerFn({ method: 'GET' })
   .inputValidator((data: unknown) => data as { dogId: string })
   .handler(async ({ data }) => {
     return await prisma.dogUser.findMany({
@@ -42,11 +40,8 @@ export const getDogMembers = createServerFn({ method: "GET" })
     });
   });
 
-export const addDogMember = createServerFn({ method: "POST" })
-  .inputValidator(
-    (data: unknown) =>
-      data as { dogId: string; userName: string; actingUserId: number }
-  )
+export const addDogMember = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => data as { dogId: string; userName: string; actingUserId: number })
   .handler(async ({ data }) => {
     // Only admins can add members
     const actor = await prisma.dogUser.findUnique({
@@ -54,8 +49,8 @@ export const addDogMember = createServerFn({ method: "POST" })
         userId_dogId: { userId: data.actingUserId, dogId: data.dogId },
       },
     });
-    if (!actor || actor.role !== "ADMIN") {
-      throw new Error("Only admins can add members");
+    if (!actor || actor.role !== 'ADMIN') {
+      throw new Error('Only admins can add members');
     }
 
     // Find or create the user by name
@@ -68,19 +63,19 @@ export const addDogMember = createServerFn({ method: "POST" })
     // Add them as a member if not already
     return await prisma.dogUser.upsert({
       where: { userId_dogId: { userId: user.id, dogId: data.dogId } },
-      create: { userId: user.id, dogId: data.dogId, role: "MEMBER" },
+      create: { userId: user.id, dogId: data.dogId, role: 'MEMBER' },
       update: {},
     });
   });
 
-export const removeDogMember = createServerFn({ method: "POST" })
+export const removeDogMember = createServerFn({ method: 'POST' })
   .inputValidator(
     (data: unknown) =>
       data as {
         dogId: string;
         targetUserId: number;
         actingUserId: number;
-      }
+      },
   )
   .handler(async ({ data }) => {
     // Only admins can remove members (or users can remove themselves)
@@ -90,8 +85,8 @@ export const removeDogMember = createServerFn({ method: "POST" })
       },
     });
     const isSelf = data.actingUserId === data.targetUserId;
-    if (!isSelf && (!actor || actor.role !== "ADMIN")) {
-      throw new Error("Only admins can remove other members");
+    if (!isSelf && (!actor || actor.role !== 'ADMIN')) {
+      throw new Error('Only admins can remove other members');
     }
 
     // Prevent removing the last admin
@@ -100,14 +95,12 @@ export const removeDogMember = createServerFn({ method: "POST" })
         userId_dogId: { userId: data.targetUserId, dogId: data.dogId },
       },
     });
-    if (target?.role === "ADMIN") {
+    if (target?.role === 'ADMIN') {
       const adminCount = await prisma.dogUser.count({
-        where: { dogId: data.dogId, role: "ADMIN" },
+        where: { dogId: data.dogId, role: 'ADMIN' },
       });
       if (adminCount <= 1) {
-        throw new Error(
-          "Cannot remove the last admin. Transfer admin rights first."
-        );
+        throw new Error('Cannot remove the last admin. Transfer admin rights first.');
       }
     }
 
@@ -118,15 +111,15 @@ export const removeDogMember = createServerFn({ method: "POST" })
     });
   });
 
-export const updateMemberRole = createServerFn({ method: "POST" })
+export const updateMemberRole = createServerFn({ method: 'POST' })
   .inputValidator(
     (data: unknown) =>
       data as {
         dogId: string;
         targetUserId: number;
-        role: "ADMIN" | "MEMBER";
+        role: 'ADMIN' | 'MEMBER';
         actingUserId: number;
-      }
+      },
   )
   .handler(async ({ data }) => {
     // Only admins can change roles
@@ -135,19 +128,17 @@ export const updateMemberRole = createServerFn({ method: "POST" })
         userId_dogId: { userId: data.actingUserId, dogId: data.dogId },
       },
     });
-    if (!actor || actor.role !== "ADMIN") {
-      throw new Error("Only admins can change roles");
+    if (!actor || actor.role !== 'ADMIN') {
+      throw new Error('Only admins can change roles');
     }
 
     // Prevent downgrading the last admin
-    if (data.role === "MEMBER") {
+    if (data.role === 'MEMBER') {
       const adminCount = await prisma.dogUser.count({
-        where: { dogId: data.dogId, role: "ADMIN" },
+        where: { dogId: data.dogId, role: 'ADMIN' },
       });
       if (adminCount <= 1) {
-        throw new Error(
-          "Cannot downgrade the last admin. Assign another admin first."
-        );
+        throw new Error('Cannot downgrade the last admin. Assign another admin first.');
       }
     }
 

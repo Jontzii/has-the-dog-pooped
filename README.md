@@ -39,16 +39,18 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `yarn dev` | Start the development server |
-| `yarn build` | Build the app for production |
-| `yarn start` | Preview the production build |
-| `yarn lint` | Run ESLint |
-| `yarn test` | Run the test suite |
-| `yarn db:push` | Apply the Prisma schema to the database |
-| `yarn db:generate` | Regenerate the Prisma client |
-| `yarn db:studio` | Open Prisma Studio to browse the database |
+| Command             | Description                               |
+| ------------------- | ----------------------------------------- |
+| `yarn dev`          | Start the development server              |
+| `yarn build`        | Build the app for production              |
+| `yarn start`        | Preview the production build              |
+| `yarn lint`         | Run ESLint                                |
+| `yarn format`       | Format all files with Prettier            |
+| `yarn format:check` | Check formatting without writing changes  |
+| `yarn test`         | Run the test suite                        |
+| `yarn db:push`      | Apply the Prisma schema to the database   |
+| `yarn db:generate`  | Regenerate the Prisma client              |
+| `yarn db:studio`    | Open Prisma Studio to browse the database |
 
 ## Tech Stack
 
@@ -56,4 +58,4 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 - **Build Tool:** Vite 8
 - **Language:** TypeScript (strict mode)
 - **Database:** SQLite via [Prisma 7](https://www.prisma.io/) with `@prisma/adapter-better-sqlite3`
-- **Styling:** Tailwind CSS v4 
+- **Styling:** Tailwind CSS v4

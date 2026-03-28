@@ -1,17 +1,17 @@
-import { defineConfig } from "vitest/config";
-import react from "@vitejs/plugin-react";
-import { resolve } from "node:path";
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
 
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
-    setupFiles: ["./app/test-setup.ts"],
+    environment: 'jsdom',
+    setupFiles: ['./app/test-setup.ts'],
     globals: true,
   },
   resolve: {
     alias: {
-      "~": resolve(import.meta.dirname, "./app"),
+      '~': resolve(import.meta.dirname, './app'),
     },
   },
 });
