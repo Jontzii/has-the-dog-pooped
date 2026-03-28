@@ -28,11 +28,23 @@ model Session {
 }
 
 model Dog {
-  id        String    @id @default(uuid())
+  id        String      @id @default(uuid())
   name      String
-  createdAt DateTime  @default(now())
+  createdAt DateTime    @default(now())
   users     DogUser[]
   entries   Entry[]
+  invites   DogInvite[]
+}
+
+model DogInvite {
+  id        String    @id @default(uuid())
+  dogId     String
+  email     String
+  code      String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  dog       Dog       @relation(fields: [dogId], references: [id], onDelete: Cascade)
 }
 
 model DogUser {
