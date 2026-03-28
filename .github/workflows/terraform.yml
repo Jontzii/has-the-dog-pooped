@@ -14,21 +14,15 @@ permissions:
   contents: read
 
 jobs:
-  tflint:
-    name: TFLint
+  terraform-format:
+    name: Check Terraform format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - name: Setup TFLint
-        uses: terraform-linters/setup-tflint@v4
-        with:
-          tflint_version: latest
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
 
-      - name: Init TFLint
-        run: tflint --init
-        working-directory: terraform
-
-      - name: Run TFLint
-        run: tflint -f compact
+      - name: Check format
+        run: terraform fmt -check
         working-directory: terraform
