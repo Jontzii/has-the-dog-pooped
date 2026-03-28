@@ -215,9 +215,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
           </div>
         )}
       </div>
-      {showInvite && (
-        <CreateInviteModal dog={dog} userId={userId} onClose={() => setShowInvite(false)} />
-      )}
+      {showInvite && <CreateInviteModal dog={dog} userId={userId} onClose={() => setShowInvite(false)} />}
     </div>
   );
 }
