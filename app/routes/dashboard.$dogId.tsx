@@ -165,11 +165,6 @@ function DashboardPage() {
       </header>
 
       <DogSelector
-        dogs={dogs}
-        activeDog={activeDog}
-        onSelect={handleSelectDog}
-        onCreateNew={() => setShowCreateDog(true)}
-        onJoinWithCode={() => setShowJoinDog(true)}
         onSignOut={async () => {
           await clearUser();
           setDogs([]);
@@ -179,7 +174,14 @@ function DashboardPage() {
 
       {activeDog ? (
         <>
-          <DogHeader dog={activeDog} onOpenSettings={() => setShowSettings(true)} />
+          <DogHeader
+            dog={activeDog}
+            dogs={dogs}
+            onSelectDog={handleSelectDog}
+            onOpenSettings={() => setShowSettings(true)}
+            onCreateNew={() => setShowCreateDog(true)}
+            onJoinWithCode={() => setShowJoinDog(true)}
+          />
 
           {/* Tab navigation */}
           <div className="flex rounded-xl overflow-hidden border border-gray-200 mb-6">
