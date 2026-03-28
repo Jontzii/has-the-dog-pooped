@@ -59,3 +59,12 @@ export const addPoopEntry = createServerFn({ method: 'POST' })
     });
     return entry as PoopEntryWithUser;
   });
+
+export const deletePoopEntry = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => data as { id: number; userId: number })
+  .handler(async ({ data }) => {
+    const entry = await prisma.poopEntry.findUnique({ where: { id: data.id } });
+    if (!entry) throw new Error('Entry not found');
+    if (entry.userId !== data.userId) throw new Error('Not authorized to delete this entry');
+    await prisma.poopEntry.delete({ where: { id: data.id } });
+  });

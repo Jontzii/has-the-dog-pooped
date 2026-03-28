@@ -116,7 +116,11 @@ export function PoopList({ dogId, refreshKey }: PoopListProps) {
               </div>
               <ul className="space-y-2">
                 {group.entries.map((entry) => (
-                  <PoopItem key={entry.id} entry={entry} />
+                  <PoopItem
+                    key={entry.id}
+                    entry={entry}
+                    onDelete={(id) => setEntries((prev) => prev.filter((e) => e.id !== id))}
+                  />
                 ))}
               </ul>
             </div>
