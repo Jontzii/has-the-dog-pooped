@@ -11,6 +11,7 @@ import { LogEventForm } from '~/components/LogEventForm';
 import { EntryList } from '~/components/EntryList';
 import { CreateDogModal } from '~/components/CreateDogModal';
 import { SettingsPanel } from '~/components/SettingsPanel';
+import { JoinDogModal } from '~/components/JoinDogModal';
 
 export const Route = createFileRoute('/dashboard/$dogId')({
   component: DashboardPage,
@@ -28,6 +29,7 @@ function DashboardPage() {
   const [note, setNote] = useState('');
   const [showCreateDog, setShowCreateDog] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showJoinDog, setShowJoinDog] = useState(false);
   const [loadingDogs, setLoadingDogs] = useState(false);
 
   // Redirect to onboarding once we know user is not authenticated
@@ -120,6 +122,12 @@ function DashboardPage() {
     void navigate({ to: '/dashboard/$dogId', params: { dogId: dog.id } });
   }
 
+  async function handleDogJoined(joinedDogId: string) {
+    setShowJoinDog(false);
+    await loadDogs();
+    void navigate({ to: '/dashboard/$dogId', params: { dogId: joinedDogId } });
+  }
+
   // Show loading while auth state or dogs are being resolved
   if (!hydrated || (loadingDogs && dogs.length === 0)) {
     return (
@@ -141,6 +149,7 @@ function DashboardPage() {
         activeDog={activeDog}
         onSelect={handleSelectDog}
         onCreateNew={() => setShowCreateDog(true)}
+        onJoinWithCode={() => setShowJoinDog(true)}
         userName={userName ?? ''}
         userPicture={userPicture}
         onSignOut={async () => {
@@ -164,13 +173,21 @@ function DashboardPage() {
         </>
       ) : (
         <div className="text-center py-16">
-          <p className="text-gray-400 mb-4">You have no dogs yet. Add one to get started!</p>
-          <button
-            onClick={() => setShowCreateDog(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 transition-colors"
-          >
-            🐶 Add a Dog
-          </button>
+          <p className="text-gray-400 mb-4">You have no dogs yet. Add one or join with an invite code!</p>
+          <div className="flex flex-col gap-3 items-center">
+            <button
+              onClick={() => setShowCreateDog(true)}
+              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
+            >
+              🐶 Add a Dog
+            </button>
+            <button
+              onClick={() => setShowJoinDog(true)}
+              className="border border-amber-400 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
+            >
+              🔗 Join with Invite Code
+            </button>
+          </div>
         </div>
       )}
 
@@ -184,6 +201,14 @@ function DashboardPage() {
           userId={userId}
           onClose={() => setShowSettings(false)}
           onDogDeleted={handleDogDeleted}
+        />
+      )}
+
+      {showJoinDog && userId && (
+        <JoinDogModal
+          userId={userId}
+          onJoined={(joinedDogId) => void handleDogJoined(joinedDogId)}
+          onClose={() => setShowJoinDog(false)}
         />
       )}
     </main>
