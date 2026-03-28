@@ -22,8 +22,8 @@ export function PrivacyPolicyPage() {
           <p>
             Welcome to <strong>Has the Dog Pooped?</strong> ("the Service", "we", "us", or "our"). This Privacy Policy
             explains how we collect, use, store, and protect your personal data when you use the Service, in accordance
-            with the EU General Data Protection Regulation (GDPR) (Regulation (EU) 2016/679) and applicable Finnish
-            data protection legislation.
+            with the EU General Data Protection Regulation (GDPR) (Regulation (EU) 2016/679) and applicable Finnish data
+            protection legislation.
           </p>
           <p className="mt-2">
             The Service is operated by a private individual established in Finland. By using the Service, you
@@ -70,8 +70,10 @@ export function PrivacyPolicyPage() {
               data (legal basis: performance of a contract, Art. 6(1)(b) GDPR);
             </li>
             <li>
-              <strong>Improving the Service:</strong> to understand how the Service is used and to fix issues (legal
-              basis: legitimate interest, Art. 6(1)(f) GDPR);
+              <strong>Improving the Service:</strong> to diagnose technical issues and understand usage patterns in
+              order to improve reliability (legal basis: legitimate interest, Art. 6(1)(f) GDPR). We have assessed that
+              this interest does not override your fundamental rights. You have the right to object to this processing
+              at any time by contacting us;
             </li>
             <li>
               <strong>Legal obligations:</strong> to comply with applicable laws and regulations (legal basis: legal
@@ -96,9 +98,10 @@ export function PrivacyPolicyPage() {
             </li>
           </ul>
           <p className="mt-2">
-            If your data is transferred outside the European Economic Area (EEA), we ensure that appropriate safeguards
-            are in place, such as Standard Contractual Clauses approved by the European Commission, to protect your
-            data.
+            Some of our hosting and authentication providers (such as Google) may process data outside the European
+            Economic Area (EEA). Where such transfers occur, we ensure that appropriate safeguards are in place, such as
+            Standard Contractual Clauses (SCCs) approved by the European Commission or an adequacy decision by the
+            Commission, to protect your data in accordance with Chapter V of the GDPR.
           </p>
         </section>
 
@@ -106,8 +109,9 @@ export function PrivacyPolicyPage() {
           <h2 className="text-xl font-semibold text-gray-900 mb-3">6. Data Retention</h2>
           <p>
             We retain your personal data for as long as your account is active or as needed to provide the Service. If
-            you delete your account, we will delete or anonymise your personal data within a reasonable timeframe, unless
-            we are required by law to retain it for a longer period.
+            you delete your account, we will delete or anonymise your personal data within 30 days, unless we are
+            required by law to retain it for a longer period. Session data is deleted automatically when your session
+            expires.
           </p>
         </section>
 
@@ -170,8 +174,8 @@ export function PrivacyPolicyPage() {
           <h2 className="text-xl font-semibold text-gray-900 mb-3">10. Children's Privacy</h2>
           <p>
             The Service is not intended for children under 13 years of age. We do not knowingly collect personal data
-            from children under 13. If you become aware that a child has provided us with personal data, please contact
-            us and we will take steps to delete such information.
+            from children under 13. If you become aware that a child under 13 has provided us with personal data, please
+            contact us and we will take steps to delete such information.
           </p>
         </section>
 
@@ -179,8 +183,9 @@ export function PrivacyPolicyPage() {
           <h2 className="text-xl font-semibold text-gray-900 mb-3">11. Changes to This Privacy Policy</h2>
           <p>
             We may update this Privacy Policy from time to time. When we make material changes, we will notify you by
-            updating the "Last updated" date at the top of this page. We encourage you to review this Privacy Policy
-            periodically. Continued use of the Service after changes are posted constitutes your acceptance of the
+            reasonable means (such as updating the "Last updated" date at the top of this page or notifying you via the
+            Service) at least 30 days before the changes take effect. We encourage you to review this Privacy Policy
+            periodically. Continued use of the Service after changes take effect constitutes your acceptance of the
             updated Privacy Policy.
           </p>
         </section>
