@@ -178,7 +178,12 @@ function DashboardPage() {
       )}
 
       {showSettings && activeDog && userId && (
-        <SettingsPanel dog={activeDog} userId={userId} onClose={() => setShowSettings(false)} onDogDeleted={handleDogDeleted} />
+        <SettingsPanel
+          dog={activeDog}
+          userId={userId}
+          onClose={() => setShowSettings(false)}
+          onDogDeleted={handleDogDeleted}
+        />
       )}
     </main>
   );
