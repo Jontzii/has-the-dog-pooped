@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getDogMembers, addDogMember, removeDogMember, updateMemberRole, deleteDog } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
+import { CreateInviteModal } from '~/components/CreateInviteModal';
 
 interface Member {
   id: number;
@@ -25,6 +26,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
   const [error, setError] = useState('');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [showInvite, setShowInvite] = useState(false);
 
   const isAdmin = dog.role === 'ADMIN';
 
@@ -165,6 +167,15 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
           </form>
         )}
 
+        {isAdmin && (
+          <button
+            onClick={() => setShowInvite(true)}
+            className="mt-3 w-full border border-amber-300 hover:bg-amber-50 text-amber-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+          >
+            🔗 Invite Member
+          </button>
+        )}
+
         <button
           onClick={onClose}
           className="mt-4 w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
@@ -204,6 +215,9 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
           </div>
         )}
       </div>
+      {showInvite && (
+        <CreateInviteModal dog={dog} userId={userId} onClose={() => setShowInvite(false)} />
+      )}
     </div>
   );
 }

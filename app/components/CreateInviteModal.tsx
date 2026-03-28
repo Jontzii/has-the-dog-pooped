@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { createDogInvite } from '~/server/dogs';
+import type { DogOption } from '~/lib/dog-context';
+
+interface CreateInviteModalProps {
+  dog: DogOption;
+  userId: number;
+  onClose: () => void;
+}
+
+export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalProps) {
+  const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setError('');
+    try {
+      const invite = await createDogInvite({
+        data: { dogId: dog.id, email: email.trim(), actingUserId: userId },
+      });
+      setInviteCode(invite.code);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to create invite');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(inviteCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard write failed; user can copy manually
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
+        <h2 className="text-lg font-semibold mb-1">🔗 Invite to {dog.name}</h2>
+        <p className="text-xs text-gray-500 mb-4">The invite code is valid for 1 hour and can only be used once.</p>
+
+        {!inviteCode ? (
+          <form onSubmit={handleSubmit}>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+            <input
+              type="email"
+              placeholder="friend@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoFocus
+              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            {error && <p className="text-red-500 text-sm mb-3 bg-red-50 rounded p-2">{error}</p>}
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={submitting || !email.trim()}
+                className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
+              >
+                {submitting ? 'Creating…' : 'Create Invite'}
+              </button>
+            </div>
+          </form>
+        ) : (
+          <div>
+            <p className="text-sm text-gray-600 mb-3">
+              Share this code with <strong>{email}</strong>:
+            </p>
+            <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 mb-4">
+              <span className="text-2xl font-mono font-bold tracking-widest text-gray-800 flex-1 text-center">
+                {inviteCode}
+              </span>
+              <button
+                onClick={() => void handleCopy()}
+                title="Copy code"
+                className="text-sm text-amber-600 hover:text-amber-800 font-medium shrink-0"
+              >
+                {copied ? '✓ Copied' : '📋 Copy'}
+              </button>
+            </div>
+            <button
+              onClick={onClose}
+              className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+            >
+              Done
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

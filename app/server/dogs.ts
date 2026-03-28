@@ -1,5 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import type { Dog } from '@prisma/client';
+import { randomInt } from 'node:crypto';
 import { prisma } from '../lib/prisma';
 
 export interface DogWithRole extends Dog {
@@ -174,5 +175,79 @@ export const updateMemberRole = createServerFn({ method: 'POST' })
         userId_dogId: { userId: data.targetUserId, dogId: data.dogId },
       },
       data: { role: data.role },
+    });
+  });
+
+export const createDogInvite = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => data as { dogId: string; email: string; actingUserId: number })
+  .handler(async ({ data }) => {
+    // Only admins can create invites
+    const actor = await prisma.dogUser.findUnique({
+      where: {
+        userId_dogId: { userId: data.actingUserId, dogId: data.dogId },
+      },
+    });
+    if (!actor || actor.role !== 'ADMIN') {
+      throw new Error('Only admins can create invites');
+    }
+
+    const email = data.email.trim().toLowerCase();
+    if (!email) throw new Error('Email is required');
+
+    // Generate an 8-digit code
+    const code = String(randomInt(10000000, 100000000));
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
+    return await prisma.dogInvite.create({
+      data: { dogId: data.dogId, email, code, expiresAt },
+    });
+  });
+
+export const joinDogWithInvite = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => data as { code: string; userId: number })
+  .handler(async ({ data }) => {
+    const code = data.code.trim();
+
+    // Find the invite
+    const invite = await prisma.dogInvite.findUnique({ where: { code } });
+    if (!invite) {
+      throw new Error('Invalid invite code');
+    }
+
+    // Check if expired
+    if (invite.expiresAt < new Date()) {
+      throw new Error('This invite code has expired');
+    }
+
+    // Check if already used
+    if (invite.usedAt != null) {
+      throw new Error('This invite code has already been used');
+    }
+
+    // Get the user's email
+    const user = await prisma.user.findUnique({ where: { id: data.userId } });
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    // Check email match (case-insensitive)
+    if (!user.email || user.email.toLowerCase() !== invite.email.toLowerCase()) {
+      throw new Error('This invite was sent to a different email address');
+    }
+
+    // Add user to dog as MEMBER and mark invite as used (atomically)
+    return await prisma.$transaction(async (tx) => {
+      await tx.dogInvite.update({
+        where: { id: invite.id },
+        data: { usedAt: new Date() },
+      });
+
+      await tx.dogUser.upsert({
+        where: { userId_dogId: { userId: data.userId, dogId: invite.dogId } },
+        create: { userId: data.userId, dogId: invite.dogId, role: 'MEMBER' },
+        update: {},
+      });
+
+      return { dogId: invite.dogId };
     });
   });
