@@ -29,7 +29,10 @@ function UserInfoRow({ onSignOut }: Pick<DogSelectorProps, 'onSignOut'>) {
         </span>
       </span>
 
-      <button onClick={onSignOut} className="text-xs text-gray-400 hover:text-gray-600 underline shrink-0 cursor-pointer">
+      <button
+        onClick={onSignOut}
+        className="text-xs text-gray-400 hover:text-gray-600 underline shrink-0 cursor-pointer"
+      >
         Sign out
       </button>
     </div>
