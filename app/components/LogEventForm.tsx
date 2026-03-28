@@ -22,14 +22,14 @@ export function LogEventForm({ note, onNoteChange, onLog, submitting }: LogEvent
         <button
           onClick={() => onLog('poop')}
           disabled={submitting}
-          className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-3 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-3 transition-colors"
         >
           💩 Pooped!
         </button>
         <button
           onClick={() => onLog('feed')}
           disabled={submitting}
-          className="flex-1 bg-green-500 hover:bg-green-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-3 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="flex-1 bg-green-500 hover:bg-green-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-3 transition-colors"
         >
           🍖 Fed!
         </button>

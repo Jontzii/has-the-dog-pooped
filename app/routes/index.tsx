@@ -13,7 +13,7 @@ export const Route = createFileRoute('/')({
 
 function IndexPage() {
   const navigate = useNavigate({ from: '/' });
-  const { userId, hydrated } = useUser();
+  const { userId, userName, userPicture, hydrated, clearUser } = useUser();
   const [loading, setLoading] = useState(false);
   const [showCreateDog, setShowCreateDog] = useState(false);
   const [showJoinDog, setShowJoinDog] = useState(false);
@@ -58,17 +58,35 @@ function IndexPage() {
   return (
     <main className="max-w-lg mx-auto px-4 py-20 text-center">
       <h1 className="text-4xl font-bold mb-6">🐾 Has the Dog Pooped?</h1>
+      <div className="flex justify-between items-center mb-6">
+        <span className="flex items-center gap-2 text-sm text-gray-500">
+          {userPicture && (
+            <img
+              src={userPicture}
+              alt={userName ?? ''}
+              className="w-6 h-6 rounded-full object-cover"
+              referrerPolicy="no-referrer"
+            />
+          )}
+          <span>
+            Hi, <strong>{userName}</strong>!
+          </span>
+        </span>
+        <button onClick={() => void clearUser()} className="text-xs text-gray-400 hover:text-gray-600 underline">
+          Sign out
+        </button>
+      </div>
       <p className="text-gray-400 mb-4">You have no dogs yet. Add one or join with an invite code!</p>
       <div className="flex flex-col gap-3 items-center">
         <button
           onClick={() => setShowCreateDog(true)}
-          className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors cursor-pointer"
+          className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
         >
           🐶 Add a Dog
         </button>
         <button
           onClick={() => setShowJoinDog(true)}
-          className="border border-amber-400 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors cursor-pointer"
+          className="border border-amber-400 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
         >
           🔗 Join with Invite Code
         </button>
