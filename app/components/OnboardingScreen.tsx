@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '@tanstack/react-router';
 import { initiateGoogleOAuth } from '~/server/session';
 
 export function OnboardingScreen() {
@@ -51,6 +52,13 @@ export function OnboardingScreen() {
           {loading ? 'Redirecting…' : 'Sign in with Google'}
         </button>
       </div>
+      <p className="text-gray-400 text-xs mt-6">
+        By signing in you agree to our{' '}
+        <Link to="/legal/terms" className="underline hover:text-gray-600">
+          Terms of Service
+        </Link>
+        .
+      </p>
     </main>
   );
 }
