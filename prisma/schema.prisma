@@ -10,14 +10,15 @@ datasource db {
 }
 
 model User {
-  id        Int       @id @default(autoincrement())
-  name      String
-  email     String?   @unique
-  googleId  String?   @unique
-  picture   String?
-  createdAt DateTime  @default(now())
-  dogs      DogUser[]
-  sessions  Session[]
+  id             Int              @id @default(autoincrement())
+  name           String
+  email          String?          @unique
+  googleId       String?          @unique
+  picture        String?
+  createdAt      DateTime         @default(now())
+  dogs           DogUser[]
+  sessions       Session[]
+  feedingEntries FeedingEntry[]
 }
 
 model Session {
@@ -28,12 +29,13 @@ model Session {
 }
 
 model Dog {
-  id        String      @id @default(uuid())
-  name      String
-  createdAt DateTime    @default(now())
-  users     DogUser[]
-  entries   Entry[]
-  invites   DogInvite[]
+  id             String         @id @default(uuid())
+  name           String
+  createdAt      DateTime       @default(now())
+  users          DogUser[]
+  entries        Entry[]
+  invites        DogInvite[]
+  feedingEntries FeedingEntry[]
 }
 
 model DogInvite {
@@ -65,4 +67,17 @@ model Entry {
   createdAt DateTime @default(now())
   dogId     String?
   dog       Dog?     @relation(fields: [dogId], references: [id])
+}
+
+model FeedingEntry {
+  id          Int      @id @default(autoincrement())
+  dogId       String?
+  userId      Int
+  amountGrams Int
+  foodType    String   // "dry_food" | "wet_food" | "other"
+  note        String?
+  givenAt     DateTime @default(now())
+  createdAt   DateTime @default(now())
+  dog         Dog?     @relation(fields: [dogId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
 }
