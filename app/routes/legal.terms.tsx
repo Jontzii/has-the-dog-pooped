@@ -20,9 +20,9 @@ export function TermsOfServicePage() {
         <section>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">1. Introduction</h2>
           <p>
-            Welcome to <strong>Has the Dog Pooped?</strong> ("the Service", "we", "us", or "our"). By accessing or
-            using the Service, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these
-            Terms, please do not use the Service.
+            Welcome to <strong>Has the Dog Pooped?</strong> ("the Service", "we", "us", or "our"). By accessing or using
+            the Service, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms,
+            please do not use the Service.
           </p>
           <p className="mt-2">
             These Terms constitute a legally binding agreement between you ("User", "you") and the operator of the
@@ -48,8 +48,8 @@ export function TermsOfServicePage() {
             that occur under it. You agree to notify us immediately of any unauthorised use of your account.
           </p>
           <p className="mt-2">
-            We reserve the right to suspend or terminate your access to the Service at any time, with or without
-            notice, if we reasonably believe you have violated these Terms.
+            We reserve the right to suspend or terminate your access to the Service at any time, with or without notice,
+            if we reasonably believe you have violated these Terms.
           </p>
         </section>
 
@@ -73,17 +73,17 @@ export function TermsOfServicePage() {
             the purpose of providing the Service to you.
           </p>
           <p className="mt-2">
-            You are solely responsible for your User Content and must ensure it does not infringe any third-party
-            rights or violate any applicable laws.
+            You are solely responsible for your User Content and must ensure it does not infringe any third-party rights
+            or violate any applicable laws.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">6. Intellectual Property</h2>
           <p>
-            The Service and its original content, features, and functionality are and will remain the exclusive
-            property of the operator and its licensors. You may not copy, modify, distribute, sell, or lease any part
-            of the Service without our prior written consent.
+            The Service and its original content, features, and functionality are and will remain the exclusive property
+            of the operator and its licensors. You may not copy, modify, distribute, sell, or lease any part of the
+            Service without our prior written consent.
           </p>
         </section>
 
@@ -91,12 +91,12 @@ export function TermsOfServicePage() {
           <h2 className="text-xl font-semibold text-gray-900 mb-3">7. Privacy and Data Protection</h2>
           <p>
             We process personal data in accordance with the EU General Data Protection Regulation (GDPR) (Regulation
-            (EU) 2016/679). By using the Service, you acknowledge that we collect and process personal data as
-            described in our Privacy Policy (where applicable).
+            (EU) 2016/679). By using the Service, you acknowledge that we collect and process personal data as described
+            in our Privacy Policy (where applicable).
           </p>
           <p className="mt-2">
-            Under GDPR, you have the right to access, rectify, erase, restrict, and port your personal data, as well
-            as the right to object to processing. To exercise any of these rights, please contact us using the details
+            Under GDPR, you have the right to access, rectify, erase, restrict, and port your personal data, as well as
+            the right to object to processing. To exercise any of these rights, please contact us using the details
             below.
           </p>
         </section>
@@ -105,8 +105,8 @@ export function TermsOfServicePage() {
           <h2 className="text-xl font-semibold text-gray-900 mb-3">8. Disclaimer of Warranties</h2>
           <p>
             The Service is provided on an "as is" and "as available" basis without warranties of any kind, either
-            express or implied. To the fullest extent permitted by applicable law, we disclaim all warranties,
-            including but not limited to implied warranties of merchantability, fitness for a particular purpose, and
+            express or implied. To the fullest extent permitted by applicable law, we disclaim all warranties, including
+            but not limited to implied warranties of merchantability, fitness for a particular purpose, and
             non-infringement.
           </p>
           <p className="mt-2">
@@ -165,8 +165,11 @@ export function TermsOfServicePage() {
         <section>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">12. Contact</h2>
           <p>
-            If you have any questions about these Terms, please open an issue on the project's GitHub repository or
-            contact the operator through the Service's official channels.
+            If you have any questions about these Terms, please contact us at{' '}
+            <a href="mailto:support@jontzi.com" className="text-amber-600 hover:text-amber-700 underline">
+              support@jontzi.com
+            </a>
+            .
           </p>
         </section>
       </div>
