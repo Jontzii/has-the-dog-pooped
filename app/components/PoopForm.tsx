@@ -7,10 +7,10 @@ interface PoopFormProps {
 }
 
 export const POOP_TYPE_LABELS: Record<PoopType, string> = {
+  hard_constipated: 'Hard/Constipated',
   firm_normal: 'Firm/Normal',
   soft_runny: 'Soft/Runny',
   diarrhea: 'Diarrhea',
-  hard_constipated: 'Hard/Constipated',
 };
 
 function toLocalTimeValue(date: Date): string {
