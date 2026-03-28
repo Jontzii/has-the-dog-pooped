@@ -5,12 +5,15 @@ import { createSession, serializeSessionCookie } from '~/lib/session';
 
 function parseCookies(header: string | null): Record<string, string> {
   if (!header) return {};
-  return Object.fromEntries(
-    header.split(';').map((pair) => {
-      const idx = pair.indexOf('=');
-      return [pair.slice(0, idx).trim(), decodeURIComponent(pair.slice(idx + 1).trim())];
-    }),
-  );
+  const result: Record<string, string> = {};
+  for (const pair of header.split(';')) {
+    const idx = pair.indexOf('=');
+    if (idx < 1) continue; // skip malformed or empty name pairs
+    const name = pair.slice(0, idx).trim();
+    const value = decodeURIComponent(pair.slice(idx + 1).trim());
+    result[name] = value;
+  }
+  return result;
 }
 
 export const Route = createFileRoute('/api/auth/callback/google')({
@@ -53,19 +56,26 @@ export const Route = createFileRoute('/api/auth/callback/google')({
           picture?: string;
         };
 
-        // Find or create user
+        // Find or create user: first match by Google ID, then by verified email
         let user = await prisma.user.findUnique({ where: { googleId: userInfo.sub } });
         if (!user) {
-          user = await prisma.user.upsert({
-            where: { email: userInfo.email },
-            update: { googleId: userInfo.sub, name: userInfo.name, picture: userInfo.picture },
-            create: {
-              googleId: userInfo.sub,
-              name: userInfo.name,
-              email: userInfo.email,
-              picture: userInfo.picture,
-            },
-          });
+          const existingByEmail = await prisma.user.findUnique({ where: { email: userInfo.email } });
+          if (existingByEmail) {
+            // Link Google identity to existing account (email is verified by Google)
+            user = await prisma.user.update({
+              where: { id: existingByEmail.id },
+              data: { googleId: userInfo.sub, name: userInfo.name, picture: userInfo.picture },
+            });
+          } else {
+            user = await prisma.user.create({
+              data: {
+                googleId: userInfo.sub,
+                name: userInfo.name,
+                email: userInfo.email,
+                picture: userInfo.picture,
+              },
+            });
+          }
         }
 
         const sessionToken = await createSession(user.id);
