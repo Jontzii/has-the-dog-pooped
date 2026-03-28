@@ -6,3 +6,9 @@ dist
 .vinxi
 app/routeTree.gen.ts
 package-lock.json
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/terraform.tfvars

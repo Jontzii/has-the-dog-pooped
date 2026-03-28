@@ -97,6 +97,66 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 | `yarn db:generate`  | Regenerate the Prisma client              |
 | `yarn db:studio`    | Open Prisma Studio to browse the database |
 
+## Infrastructure (UpCloud)
+
+The `terraform/` directory contains a Terraform configuration that provisions
+the cheapest general-purpose VM available in UpCloud's Helsinki zone
+(`fi-hel1`). The configuration creates:
+
+- **Server** — `DEV-1xCPU-1GB` plan (1 vCPU, 1 GB RAM, 25 GB disk, Ubuntu
+  22.04 LTS).
+- **Firewall** — Inbound rules that accept SSH (22), HTTP (80), and HTTPS (443)
+  and drop all other inbound traffic.
+
+### Prerequisites
+
+- [Terraform](https://developer.hashicorp.com/terraform/install) v1.5 or later.
+- An [UpCloud](https://www.upcloud.com/) account with API credentials.
+
+### Usage
+
+#### 1. Export UpCloud credentials
+
+```bash
+export UPCLOUD_USERNAME="your_upcloud_username"
+export UPCLOUD_PASSWORD="your_upcloud_password"
+```
+
+#### 2. Configure variables
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars and set your hostname and SSH public key(s).
+```
+
+#### 3. Initialise and apply
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+After `apply` completes, Terraform prints the server's public IP address:
+
+```
+Outputs:
+
+server_hostname = "has-the-dog-pooped"
+server_id       = "<uuid>"
+server_ip       = "<public-ip>"
+```
+
+#### 4. Tear down
+
+```bash
+terraform destroy
+```
+
+> **Note:** The `terraform.tfvars` file and Terraform state files
+> (`*.tfstate`) are gitignored. Do not commit them.
+
 ## Tech Stack
 
 - **Framework:** [TanStack Start](https://tanstack.com/start) with React 19
