@@ -5,6 +5,8 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import appCss from "../styles/app.css?url";
+import { UserProvider } from "../lib/user-context";
+import { DogProvider } from "../lib/dog-context";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -25,7 +27,11 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body className="bg-gray-50 text-gray-900 min-h-screen">
-        <Outlet />
+        <UserProvider>
+          <DogProvider>
+            <Outlet />
+          </DogProvider>
+        </UserProvider>
         <Scripts />
       </body>
     </html>
