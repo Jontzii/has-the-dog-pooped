@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getDogMembers, addDogMember, removeDogMember, updateMemberRole } from '~/server/dogs';
+import { getDogMembers, addDogMember, removeDogMember, updateMemberRole, deleteDog } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
 
 interface Member {
@@ -10,18 +10,21 @@ interface Member {
   user: { id: number; name: string };
 }
 
-interface MembersPanelProps {
+interface SettingsPanelProps {
   dog: DogOption;
   userId: number;
   onClose: () => void;
+  onDogDeleted: () => void;
 }
 
-export function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
+export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPanelProps) {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [addName, setAddName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const isAdmin = dog.role === 'ADMIN';
 
@@ -81,10 +84,25 @@ export function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
     }
   }
 
+  async function handleConfirmDelete() {
+    setDeleting(true);
+    setError('');
+    try {
+      await deleteDog({ data: { dogId: dog.id, actingUserId: userId } });
+      onDogDeleted();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete dog');
+      setDeleting(false);
+      setShowDeleteConfirm(false);
+    }
+  }
+
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-        <h2 className="text-lg font-semibold mb-4">👥 Members of {dog.name}</h2>
+        <h2 className="text-lg font-semibold mb-4">⚙️ Settings — {dog.name}</h2>
+
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">👥 Members</p>
 
         {loading ? (
           <p className="text-gray-400 text-sm text-center py-4">Loading…</p>
@@ -153,6 +171,38 @@ export function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
         >
           Close
         </button>
+
+        {isAdmin && !showDeleteConfirm && (
+          <button
+            onClick={() => setShowDeleteConfirm(true)}
+            className="mt-2 w-full border border-red-300 hover:bg-red-50 text-red-600 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+          >
+            🗑️ Delete Dog
+          </button>
+        )}
+
+        {isAdmin && showDeleteConfirm && (
+          <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-4">
+            <p className="text-sm text-red-700 font-medium mb-1">Delete {dog.name}?</p>
+            <p className="text-xs text-red-500 mb-3">This will permanently remove all entries and cannot be undone.</p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShowDeleteConfirm(false)}
+                disabled={deleting}
+                className="flex-1 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 font-medium rounded-lg px-3 py-1.5 text-sm transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => void handleConfirmDelete()}
+                disabled={deleting}
+                className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold rounded-lg px-3 py-1.5 text-sm transition-colors"
+              >
+                {deleting ? 'Deleting…' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

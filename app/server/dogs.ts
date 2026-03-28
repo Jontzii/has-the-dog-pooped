@@ -111,6 +111,33 @@ export const removeDogMember = createServerFn({ method: 'POST' })
     });
   });
 
+export const deleteDog = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => {
+    const d = data as { dogId: string; actingUserId: number };
+    if (!d.dogId || typeof d.dogId !== 'string') throw new Error('Invalid dogId');
+    if (!d.actingUserId || typeof d.actingUserId !== 'number' || d.actingUserId <= 0)
+      throw new Error('Invalid actingUserId');
+    return d;
+  })
+  .handler(async ({ data }) => {
+    // Only admins can delete a dog
+    const actor = await prisma.dogUser.findUnique({
+      where: {
+        userId_dogId: { userId: data.actingUserId, dogId: data.dogId },
+      },
+    });
+    if (!actor || actor.role !== 'ADMIN') {
+      throw new Error('Only admins can delete a dog');
+    }
+
+    // Delete all entries, memberships, and the dog itself atomically
+    await prisma.$transaction([
+      prisma.entry.deleteMany({ where: { dogId: data.dogId } }),
+      prisma.dogUser.deleteMany({ where: { dogId: data.dogId } }),
+      prisma.dog.delete({ where: { id: data.dogId } }),
+    ]);
+  });
+
 export const updateMemberRole = createServerFn({ method: 'POST' })
   .inputValidator(
     (data: unknown) =>
