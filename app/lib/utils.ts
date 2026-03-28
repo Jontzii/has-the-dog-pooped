@@ -30,7 +30,7 @@ export function formatGroupHeader(date: Date | string): string {
 }
 
 export function formatTime(date: Date | string): string {
-  return new Date(date).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  return new Date(date).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
 export function getDateKey(date: Date | string): string {

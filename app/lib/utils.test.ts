@@ -70,6 +70,13 @@ describe('formatTime', () => {
     expect(typeof result).toBe('string');
     expect(result.length).toBeGreaterThan(0);
   });
+
+  it('formats afternoon times in 24-hour format (no AM/PM)', () => {
+    const date = new Date(2024, 5, 15, 14, 20); // 2:20 PM
+    const result = formatTime(date);
+    expect(result).toContain('14');
+    expect(result).not.toMatch(/am|pm/i);
+  });
 });
 
 describe('getDateKey', () => {
