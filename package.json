@@ -19,12 +19,10 @@
     "db:generate": "prisma generate"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.6.0",
     "@prisma/client": "^7.6.0",
     "@tanstack/react-router": "^1.168.7",
     "@tanstack/react-start": "^1.167.12",
     "arctic": "3.7.0",
-    "better-sqlite3": "^12.8.0",
     "prisma": "^7.6.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
@@ -35,7 +33,6 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
-    "@types/better-sqlite3": "^7.6.13",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",

@@ -2,14 +2,14 @@
 
 ## Project Overview
 
-"Has the Dog Pooped" is a simple full-stack web app for tracking a dog's bathroom and feeding events. It uses a single SQLite database to store entries.
+"Has the Dog Pooped" is a simple full-stack web app for tracking a dog's bathroom and feeding events. It uses a PostgreSQL database to store entries.
 
 ## Tech Stack
 
 - **Framework:** TanStack React Start (`@tanstack/react-start`) with React 19
 - **Build Tool:** Vite 8
 - **Language:** TypeScript (strict mode enabled)
-- **Database:** SQLite via Prisma 7 with `@prisma/adapter-better-sqlite3`
+- **Database:** PostgreSQL via Prisma 7
 - **Styling:** Tailwind CSS v4 (using the `@tailwindcss/vite` plugin)
 
 ## Project Structure
@@ -20,8 +20,9 @@
   - `lib/` — Shared utilities (e.g., Prisma client)
   - `styles/` — CSS files (Tailwind entry point)
   - `router.tsx` — TanStack Router configuration
-- `prisma/` — Prisma schema and SQLite database
+- `prisma/` — Prisma schema
 - `prisma.config.ts` — Prisma configuration
+- `scripts/` — Helper scripts (e.g., local database setup)
 
 ## Coding Conventions
 
@@ -35,6 +36,7 @@
 ## Setup & Commands
 
 - Install dependencies: `yarn install`
+- Set up local DB (Docker): `./scripts/setup-local-db.sh`
 - Generate Prisma client: `yarn db:generate`
 - Push database schema: `yarn db:push`
 - Start dev server: `yarn dev`
@@ -44,7 +46,8 @@
 ## Database
 
 - The Prisma schema is defined in `prisma/schema.prisma`.
-- The SQLite database file (`prisma/dev.db`) is gitignored.
+- The database connection URL is read from the `DATABASE_URL` environment variable.
+- For local development, run `./scripts/setup-local-db.sh` to start a Docker-based PostgreSQL instance and obtain the `DATABASE_URL`.
 - After changing the schema, run `yarn db:push` to apply changes and `yarn db:generate` to regenerate the client.
 
 ## Important Notes
