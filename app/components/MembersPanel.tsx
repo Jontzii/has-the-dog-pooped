@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getDogMembers, addDogMember, removeDogMember, updateMemberRole } from '~/server/dogs';
+import { getDogMembers, addDogMember, removeDogMember, updateMemberRole, deleteDog } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
 
 interface Member {
@@ -14,9 +14,10 @@ interface MembersPanelProps {
   dog: DogOption;
   userId: number;
   onClose: () => void;
+  onDogDeleted: () => void;
 }
 
-export function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
+export function MembersPanel({ dog, userId, onClose, onDogDeleted }: MembersPanelProps) {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [addName, setAddName] = useState('');
@@ -78,6 +79,18 @@ export function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
       await loadMembers();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to update role');
+    }
+  }
+
+  async function handleDeleteDog() {
+    if (!window.confirm(`Are you sure you want to delete "${dog.name}"? This will remove all entries and cannot be undone.`)) {
+      return;
+    }
+    try {
+      await deleteDog({ data: { dogId: dog.id, actingUserId: userId } });
+      onDogDeleted();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete dog');
     }
   }
 
@@ -153,6 +166,15 @@ export function MembersPanel({ dog, userId, onClose }: MembersPanelProps) {
         >
           Close
         </button>
+
+        {isAdmin && (
+          <button
+            onClick={() => void handleDeleteDog()}
+            className="mt-2 w-full border border-red-300 hover:bg-red-50 text-red-600 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+          >
+            🗑️ Delete Dog
+          </button>
+        )}
       </div>
     </div>
   );

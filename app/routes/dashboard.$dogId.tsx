@@ -96,6 +96,17 @@ function DashboardPage() {
     }
   }
 
+  function handleDogDeleted() {
+    setShowMembers(false);
+    const remaining = dogs.filter((d) => d.id !== dogId);
+    setDogs(remaining);
+    if (remaining.length > 0) {
+      void navigate({ to: '/dashboard/$dogId', params: { dogId: remaining[0].id }, replace: true });
+    } else {
+      void navigate({ to: '/', replace: true });
+    }
+  }
+
   function handleDogCreated(dog: DogOption) {
     setShowCreateDog(false);
     setDogs((prev) => [...prev, dog]);
@@ -167,7 +178,7 @@ function DashboardPage() {
       )}
 
       {showMembers && activeDog && userId && (
-        <MembersPanel dog={activeDog} userId={userId} onClose={() => setShowMembers(false)} />
+        <MembersPanel dog={activeDog} userId={userId} onClose={() => setShowMembers(false)} onDogDeleted={handleDogDeleted} />
       )}
     </main>
   );
