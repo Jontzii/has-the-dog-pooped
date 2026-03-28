@@ -7,7 +7,7 @@ import {
 } from "react";
 
 export interface DogOption {
-  id: number;
+  id: string;
   name: string;
   role: string;
 }

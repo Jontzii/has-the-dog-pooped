@@ -34,7 +34,7 @@ export const createDog = createServerFn({ method: "POST" })
   });
 
 export const getDogMembers = createServerFn({ method: "GET" })
-  .inputValidator((data: unknown) => data as { dogId: number })
+  .inputValidator((data: unknown) => data as { dogId: string })
   .handler(async ({ data }) => {
     return await prisma.dogUser.findMany({
       where: { dogId: data.dogId },
@@ -45,7 +45,7 @@ export const getDogMembers = createServerFn({ method: "GET" })
 export const addDogMember = createServerFn({ method: "POST" })
   .inputValidator(
     (data: unknown) =>
-      data as { dogId: number; userName: string; actingUserId: number }
+      data as { dogId: string; userName: string; actingUserId: number }
   )
   .handler(async ({ data }) => {
     // Only admins can add members
@@ -77,7 +77,7 @@ export const removeDogMember = createServerFn({ method: "POST" })
   .inputValidator(
     (data: unknown) =>
       data as {
-        dogId: number;
+        dogId: string;
         targetUserId: number;
         actingUserId: number;
       }
@@ -122,7 +122,7 @@ export const updateMemberRole = createServerFn({ method: "POST" })
   .inputValidator(
     (data: unknown) =>
       data as {
-        dogId: number;
+        dogId: string;
         targetUserId: number;
         role: "ADMIN" | "MEMBER";
         actingUserId: number;

@@ -17,7 +17,7 @@ model User {
 }
 
 model Dog {
-  id        Int       @id @default(autoincrement())
+  id        String    @id @default(uuid())
   name      String
   createdAt DateTime  @default(now())
   users     DogUser[]
@@ -27,7 +27,7 @@ model Dog {
 model DogUser {
   id     Int    @id @default(autoincrement())
   userId Int
-  dogId  Int
+  dogId  String
   role   String @default("MEMBER") // "ADMIN" | "MEMBER"
   user   User   @relation(fields: [userId], references: [id])
   dog    Dog    @relation(fields: [dogId], references: [id])
@@ -40,6 +40,6 @@ model Entry {
   type      String   // "poop" | "feed"
   note      String?
   createdAt DateTime @default(now())
-  dogId     Int?
+  dogId     String?
   dog       Dog?     @relation(fields: [dogId], references: [id])
 }

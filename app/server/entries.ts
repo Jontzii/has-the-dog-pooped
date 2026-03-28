@@ -3,7 +3,7 @@ import { prisma } from "../lib/prisma";
 
 export const getEntries = createServerFn({ method: "GET" })
   .inputValidator(
-    (data: unknown) => data as { dogId?: number } | undefined
+    (data: unknown) => data as { dogId?: string } | undefined
   )
   .handler(async ({ data }) => {
     return await prisma.entry.findMany({
@@ -16,7 +16,7 @@ export const getEntries = createServerFn({ method: "GET" })
 export const addEntry = createServerFn({ method: "POST" })
   .inputValidator(
     (data: unknown) =>
-      data as { type: "poop" | "feed"; note?: string; dogId?: number }
+      data as { type: "poop" | "feed"; note?: string; dogId?: string }
   )
   .handler(async ({ data }) => {
     return await prisma.entry.create({

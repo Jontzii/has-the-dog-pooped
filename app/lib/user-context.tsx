@@ -9,6 +9,7 @@ import {
 interface UserContextValue {
   userId: number | null;
   userName: string | null;
+  hydrated: boolean;
   setUser: (id: number, name: string) => void;
   clearUser: () => void;
 }
@@ -20,6 +21,7 @@ const STORAGE_KEY = "htdp_user";
 export function UserProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<number | null>(null);
   const [userName, setUserName] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -32,6 +34,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore
     }
+    setHydrated(true);
   }, []);
 
   function setUser(id: number, name: string) {
@@ -47,7 +50,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <UserContext.Provider value={{ userId, userName, setUser, clearUser }}>
+    <UserContext.Provider value={{ userId, userName, hydrated, setUser, clearUser }}>
       {children}
     </UserContext.Provider>
   );
