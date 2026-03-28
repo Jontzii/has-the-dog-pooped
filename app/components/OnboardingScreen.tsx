@@ -56,6 +56,10 @@ export function OnboardingScreen() {
         By signing in you agree to our{' '}
         <Link to="/legal/terms" className="underline hover:text-gray-600">
           Terms of Service
+        </Link>{' '}
+        and{' '}
+        <Link to="/legal/privacy" className="underline hover:text-gray-600">
+          Privacy Policy
         </Link>
         .
       </p>
