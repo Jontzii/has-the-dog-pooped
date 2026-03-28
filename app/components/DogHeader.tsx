@@ -38,7 +38,10 @@ export function DogHeader({ dog, dogs, onSelectDog, onOpenSettings, onCreateNew,
             {dogs.length > 1 && <span className="text-sm text-gray-400 ml-0.5">▼</span>}
           </button>
           {isOpen && dogs.length > 1 && (
-            <div role="menu" className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-10 min-w-32">
+            <div
+              role="menu"
+              className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-10 min-w-32"
+            >
               {dogs.map((d) => (
                 <button
                   key={d.id}
