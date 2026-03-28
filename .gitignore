@@ -7,3 +7,9 @@ prisma/dev.db
 prisma/dev.db-journal
 app/routeTree.gen.ts
 package-lock.json
+
+# Certbot-managed files (directories tracked via .gitkeep)
+nginx/certbot/conf/*
+nginx/certbot/www/*
+!nginx/certbot/conf/.gitkeep
+!nginx/certbot/www/.gitkeep

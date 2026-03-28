@@ -1,11 +1,10 @@
-import path from 'node:path';
 import { defineConfig } from 'prisma/config';
-
-const dbPath = path.join(process.cwd(), 'prisma', 'dev.db');
 
 export default defineConfig({
   schema: './prisma/schema.prisma',
   datasource: {
-    url: `file:${dbPath}`,
+    // DATABASE_URL must be set when running migrations (db:push / migrate deploy).
+    // It is not required during client generation (db:generate).
+    url: process.env.DATABASE_URL ?? '',
   },
 });
