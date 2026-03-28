@@ -26,15 +26,15 @@ export function TermsOfServicePage() {
           </p>
           <p className="mt-2">
             These Terms constitute a legally binding agreement between you ("User", "you") and the operator of the
-            Service. The Service is intended for personal, non-commercial use to track a dog's bathroom and feeding
-            events.
+            Service, a private individual established in Finland. The Service is intended for personal, non-commercial
+            use to track a dog's bathroom and feeding events.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">2. Eligibility</h2>
           <p>
-            You must be at least 16 years of age to use the Service. By using the Service, you represent and warrant
+            You must be at least 13 years of age to use the Service. By using the Service, you represent and warrant
             that you meet this requirement. If you are under 18, you confirm that you have obtained permission from a
             parent or legal guardian.
           </p>
@@ -99,6 +99,19 @@ export function TermsOfServicePage() {
             the right to object to processing. To exercise any of these rights, please contact us using the details
             below.
           </p>
+          <p className="mt-2">
+            If you believe your data protection rights have been violated, you have the right to lodge a complaint with
+            the Finnish Data Protection Ombudsman (<em>Tietosuojavaltuutetun toimisto</em>) at{' '}
+            <a
+              href="https://tietosuoja.fi/en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-600 hover:text-amber-700 underline"
+            >
+              tietosuoja.fi
+            </a>
+            , or with the supervisory authority in the EU member state where you reside.
+          </p>
         </section>
 
         <section>
@@ -132,14 +145,24 @@ export function TermsOfServicePage() {
         <section>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">10. Governing Law and Dispute Resolution</h2>
           <p>
-            These Terms shall be governed by and construed in accordance with the laws of the European Union and the
-            member state in which the operator is established, without regard to its conflict of law provisions.
+            These Terms shall be governed by and construed in accordance with the laws of Finland, without regard to its
+            conflict of law provisions.
           </p>
           <p className="mt-2">
-            If you are a consumer resident in the EU, you may also benefit from any mandatory provisions of the law of
-            the country in which you are resident. Any dispute arising from these Terms shall first be attempted to be
-            resolved amicably. If unresolved, you may refer the dispute to the competent courts of the relevant
-            jurisdiction or use the EU Online Dispute Resolution platform at{' '}
+            If you are a consumer resident in the EU, you also benefit from any mandatory consumer protection provisions
+            of the law of the country in which you reside. Any dispute arising from these Terms shall first be attempted
+            to be resolved amicably. If unresolved, Finnish consumers may refer the dispute to the Consumer Disputes
+            Board (<em>Kuluttajariitalautakunta</em>) at{' '}
+            <a
+              href="https://www.kuluttajariita.fi/en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-600 hover:text-amber-700 underline"
+            >
+              kuluttajariita.fi
+            </a>
+            . Before filing a complaint, you should contact the Consumer Advisory Services (<em>Kuluttajaneuvonta</em>).
+            EU consumers may also use the EU Online Dispute Resolution platform at{' '}
             <a
               href="https://ec.europa.eu/consumers/odr"
               target="_blank"
@@ -148,22 +171,31 @@ export function TermsOfServicePage() {
             >
               https://ec.europa.eu/consumers/odr
             </a>
-            .
+            . You may also bring proceedings before the competent courts of the jurisdiction where you reside.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">11. Changes to These Terms</h2>
           <p>
-            We reserve the right to modify these Terms at any time. When we make changes, we will update the "Last
-            updated" date at the top of this page. Continued use of the Service after any changes constitutes your
-            acceptance of the revised Terms. If you do not agree with the updated Terms, you must stop using the
-            Service.
+            We reserve the right to modify these Terms. When we make material changes, we will notify you by reasonable
+            means (such as updating the "Last updated" date at the top of this page or notifying you via the Service) at
+            least 30 days before the changes take effect. Continued use of the Service after the changes take effect
+            constitutes your acceptance of the revised Terms. If you do not agree with the updated Terms, you must stop
+            using the Service.
           </p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-900 mb-3">12. Contact</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">12. Severability</h2>
+          <p>
+            If any provision of these Terms is found to be invalid or unenforceable by a court of competent
+            jurisdiction, the remaining provisions shall continue in full force and effect.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">13. Contact</h2>
           <p>
             If you have any questions about these Terms, please contact us at{' '}
             <a href="mailto:support@jontzi.com" className="text-amber-600 hover:text-amber-700 underline">
