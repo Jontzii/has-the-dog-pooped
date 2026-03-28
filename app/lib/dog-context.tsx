@@ -31,7 +31,7 @@ export function DogProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = sessionStorage.getItem(STORAGE_KEY);
       if (raw) {
         setActiveDogState(JSON.parse(raw) as DogOption);
       }
@@ -44,9 +44,9 @@ export function DogProvider({ children }: { children: ReactNode }) {
     setActiveDogState((prev) => {
       const next = typeof value === "function" ? value(prev) : value;
       if (next) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } else {
-        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
       }
       return next;
     });
