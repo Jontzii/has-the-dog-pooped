@@ -6,6 +6,7 @@ Simple app for tracking the poops (and feeding) of my dog.
 
 - **Node.js** v24 or later ([download](https://nodejs.org/))
 - **Yarn** v1.22 ([npm install -g yarn](https://classic.yarnpkg.com/en/docs/install))
+- **Docker** (for local database setup, [download](https://www.docker.com/products/docker-desktop/))
 
 ## Getting Started
 
@@ -15,9 +16,53 @@ Simple app for tracking the poops (and feeding) of my dog.
 yarn install
 ```
 
-### 2. Set up the database
+### 2. Set up environment variables
 
-Initialize the SQLite database and apply the schema:
+Copy the example environment file and fill in the required values:
+
+```bash
+cp .env.example .env
+```
+
+### 3. Set up the database
+
+#### Local development (Docker)
+
+Run the provided setup script to start a PostgreSQL container, create the
+database and user, and print the `DATABASE_URL` to paste into your `.env`:
+
+```bash
+./scripts/setup-local-db.sh
+```
+
+Copy the printed `DATABASE_URL` value into your `.env` file.
+
+> The script stores the generated password in a `.local-db-password` file
+> (gitignored) so that re-running the script always uses the same credentials.
+
+#### Cloud / production
+
+Create a PostgreSQL database and run the following SQL commands (substituting
+your own values for `<password>`, database name, and username):
+
+```sql
+-- Run as a superuser (e.g. the default postgres user)
+CREATE USER htdp_user WITH PASSWORD '<password>';
+CREATE DATABASE htdp OWNER htdp_user;
+GRANT ALL PRIVILEGES ON DATABASE htdp TO htdp_user;
+
+-- Connect to the htdp database, then grant schema access:
+\c htdp
+GRANT ALL ON SCHEMA public TO htdp_user;
+```
+
+Set the `DATABASE_URL` environment variable:
+
+```
+DATABASE_URL=postgresql://htdp_user:<password>@<host>:<port>/htdp
+```
+
+### 4. Apply the database schema
 
 ```bash
 yarn db:push
@@ -29,7 +74,7 @@ Generate the Prisma client:
 yarn db:generate
 ```
 
-### 3. Start the development server
+### 5. Start the development server
 
 ```bash
 yarn dev
@@ -57,5 +102,5 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 - **Framework:** [TanStack Start](https://tanstack.com/start) with React 19
 - **Build Tool:** Vite 8
 - **Language:** TypeScript (strict mode)
-- **Database:** SQLite via [Prisma 7](https://www.prisma.io/) with `@prisma/adapter-better-sqlite3`
+- **Database:** PostgreSQL via [Prisma 7](https://www.prisma.io/)
 - **Styling:** Tailwind CSS v4

@@ -26,7 +26,7 @@ export const Route = createFileRoute('/dashboard/$dogId')({
   component: DashboardPage,
 });
 
-function DashboardPage() {
+export function DashboardPage() {
   const navigate = useNavigate({ from: '/dashboard/$dogId' });
   const { dogId } = Route.useParams();
   const { tab } = Route.useSearch();
@@ -160,7 +160,7 @@ function DashboardPage() {
   return (
     <main className="max-w-lg mx-auto px-4 py-10">
       <header className="text-center mb-6">
-        <h1 className="text-4xl font-bold mb-2">🐾 Has the Dog Pooped?</h1>
+        <h1 className="text-4xl font-bold mb-2">🐾 Has {activeDog?.name ?? 'the Dog'} Pooped?</h1>
         <p className="text-gray-500 text-sm">Track your dog's bathroom breaks and feeding schedule.</p>
       </header>
 
