@@ -34,18 +34,18 @@
 
 ## Setup & Commands
 
-- Install dependencies: `npm install`
-- Generate Prisma client: `npm run db:generate`
-- Push database schema: `npm run db:push`
-- Start dev server: `npm run dev`
-- Build for production: `npm run build`
-- Preview production build: `npm run start`
+- Install dependencies: `yarn install`
+- Generate Prisma client: `yarn db:generate`
+- Push database schema: `yarn db:push`
+- Start dev server: `yarn dev`
+- Build for production: `yarn build`
+- Preview production build: `yarn start`
 
 ## Database
 
 - The Prisma schema is defined in `prisma/schema.prisma`.
 - The SQLite database file (`prisma/dev.db`) is gitignored.
-- After changing the schema, run `npm run db:push` to apply changes and `npm run db:generate` to regenerate the client.
+- After changing the schema, run `yarn db:push` to apply changes and `yarn db:generate` to regenerate the client.
 
 ## Important Notes
 
