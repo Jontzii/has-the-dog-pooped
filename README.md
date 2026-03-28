@@ -104,9 +104,12 @@ the cheapest general-purpose VM available in UpCloud's Helsinki zone
 (`fi-hel1`). The configuration creates:
 
 - **Server** — `DEV-1xCPU-1GB` plan (1 vCPU, 1 GB RAM, 25 GB disk, Ubuntu
-  22.04 LTS).
+  24.04 LTS).
 - **Firewall** — Inbound rules that accept SSH (22), HTTP (80), and HTTPS (443)
   and drop all other inbound traffic.
+
+For the full production deployment guide (Docker, Nginx, SSL, database), see
+[docs/production-setup.md](docs/production-setup.md).
 
 ### Prerequisites
 
