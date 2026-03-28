@@ -29,7 +29,10 @@ function UserInfoRow({ onSignOut }: Pick<DogSelectorProps, 'onSignOut'>) {
         </span>
       </span>
 
-      <button onClick={onSignOut} className="text-xs text-gray-400 hover:text-gray-600 underline shrink-0">
+      <button
+        onClick={onSignOut}
+        className="text-xs text-gray-400 hover:text-gray-600 underline shrink-0 cursor-pointer"
+      >
         Sign out
       </button>
     </div>
@@ -65,13 +68,13 @@ function DogSelectionRow({
       )}
       <button
         onClick={onCreateNew}
-        className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium rounded-lg px-3 py-1.5 transition-colors"
+        className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium rounded-lg px-3 py-1.5 transition-colors cursor-pointer"
       >
         + New Dog
       </button>
       <button
         onClick={onJoinWithCode}
-        className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium rounded-lg px-3 py-1.5 transition-colors"
+        className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium rounded-lg px-3 py-1.5 transition-colors cursor-pointer"
       >
         🔗 Join
       </button>

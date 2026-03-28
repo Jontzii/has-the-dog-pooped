@@ -108,14 +108,14 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
                     <button
                       onClick={() => void handleRoleToggle(m.userId, m.role)}
                       title={m.role === 'ADMIN' ? 'Downgrade to Member' : 'Promote to Admin'}
-                      className="text-xs text-blue-500 hover:text-blue-700 underline"
+                      className="text-xs text-blue-500 hover:text-blue-700 underline cursor-pointer"
                     >
                       {m.role === 'ADMIN' ? '↓' : '↑'}
                     </button>
                     <button
                       onClick={() => void handleRemove(m.userId)}
                       title="Remove member"
-                      className="text-xs text-red-400 hover:text-red-600"
+                      className="text-xs text-red-400 hover:text-red-600 cursor-pointer"
                     >
                       ✕
                     </button>
@@ -131,7 +131,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
         {isAdmin && (
           <button
             onClick={() => setShowInvite(true)}
-            className="mt-3 w-full border border-amber-300 hover:bg-amber-50 text-amber-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+            className="mt-3 w-full border border-amber-300 hover:bg-amber-50 text-amber-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm cursor-pointer"
           >
             🔗 Invite Member
           </button>
@@ -139,7 +139,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
 
         <button
           onClick={onClose}
-          className="mt-4 w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+          className="mt-4 w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm cursor-pointer"
         >
           Close
         </button>
@@ -147,7 +147,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
         {isAdmin && !showDeleteConfirm && (
           <button
             onClick={() => setShowDeleteConfirm(true)}
-            className="mt-2 w-full border border-red-300 hover:bg-red-50 text-red-600 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
+            className="mt-2 w-full border border-red-300 hover:bg-red-50 text-red-600 font-medium rounded-xl px-4 py-2 transition-colors text-sm cursor-pointer"
           >
             🗑️ Delete Dog
           </button>
@@ -161,14 +161,14 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
               <button
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={deleting}
-                className="flex-1 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 font-medium rounded-lg px-3 py-1.5 text-sm transition-colors"
+                className="flex-1 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 font-medium rounded-lg px-3 py-1.5 text-sm transition-colors cursor-pointer disabled:cursor-not-allowed"
               >
                 Cancel
               </button>
               <button
                 onClick={() => void handleConfirmDelete()}
                 disabled={deleting}
-                className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold rounded-lg px-3 py-1.5 text-sm transition-colors"
+                className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold rounded-lg px-3 py-1.5 text-sm transition-colors cursor-pointer disabled:cursor-not-allowed"
               >
                 {deleting ? 'Deleting…' : 'Delete'}
               </button>
