@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
 interface UserContextValue {
   userId: number | null;
@@ -16,7 +10,7 @@ interface UserContextValue {
 
 const UserContext = createContext<UserContextValue | null>(null);
 
-const STORAGE_KEY = "htdp_user";
+const STORAGE_KEY = 'htdp_user';
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<number | null>(null);
@@ -50,16 +44,12 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <UserContext.Provider
-      value={{ userId, userName, hydrated, setUser, clearUser }}
-    >
-      {children}
-    </UserContext.Provider>
+    <UserContext.Provider value={{ userId, userName, hydrated, setUser, clearUser }}>{children}</UserContext.Provider>
   );
 }
 
 export function useUser() {
   const ctx = useContext(UserContext);
-  if (!ctx) throw new Error("useUser must be used within UserProvider");
+  if (!ctx) throw new Error('useUser must be used within UserProvider');
   return ctx;
 }

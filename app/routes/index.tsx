@@ -1,11 +1,11 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, useEffect, useCallback } from "react";
-import { getOrCreateUser } from "../server/users";
-import { getDogsForUser, createDog } from "../server/dogs";
-import { useUser } from "~/lib/user-context";
-import type { DogOption } from "~/lib/dog-context";
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useState, useEffect, useCallback } from 'react';
+import { getOrCreateUser } from '../server/users';
+import { getDogsForUser, createDog } from '../server/dogs';
+import { useUser } from '~/lib/user-context';
+import type { DogOption } from '~/lib/dog-context';
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   component: IndexPage,
 });
 
@@ -13,20 +13,20 @@ export const Route = createFileRoute("/")({
 
 function OnboardingScreen() {
   const { setUser } = useUser();
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) return;
     setSubmitting(true);
-    setError("");
+    setError('');
     try {
       const user = await getOrCreateUser({ data: { name: name.trim() } });
       setUser(user.id, user.name);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError('Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -50,7 +50,7 @@ function OnboardingScreen() {
           disabled={submitting || !name.trim()}
           className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-3 transition-colors"
         >
-          {submitting ? "Loading…" : "Continue →"}
+          {submitting ? 'Loading…' : 'Continue →'}
         </button>
       </form>
     </main>
@@ -66,34 +66,28 @@ interface CreateDogModalProps {
 }
 
 function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalProps) {
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) return;
     setSubmitting(true);
-    setError("");
+    setError('');
     try {
       const dog = await createDog({ data: { name: name.trim(), userId } });
-      onCreated({ id: dog.id, name: dog.name, role: "ADMIN" });
+      onCreated({ id: dog.id, name: dog.name, role: 'ADMIN' });
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError('Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div
-      className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
         <h2 className="text-lg font-semibold mb-4">🐶 Add a Dog</h2>
         <form onSubmit={handleSubmit}>
           <input
@@ -118,7 +112,7 @@ function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalProps) {
               disabled={submitting || !name.trim()}
               className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
             >
-              {submitting ? "Creating…" : "Create"}
+              {submitting ? 'Creating…' : 'Create'}
             </button>
           </div>
         </form>
@@ -130,7 +124,7 @@ function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalProps) {
 // ─── Index Page ────────────────────────────────────────────────────────────────
 
 function IndexPage() {
-  const navigate = useNavigate({ from: "/" });
+  const navigate = useNavigate({ from: '/' });
   const { userId, hydrated } = useUser();
   const [loading, setLoading] = useState(false);
   const [showCreateDog, setShowCreateDog] = useState(false);
@@ -144,7 +138,7 @@ function IndexPage() {
       const dogList = data as DogOption[];
       if (dogList.length > 0) {
         void navigate({
-          to: "/dashboard/$dogId",
+          to: '/dashboard/$dogId',
           params: { dogId: dogList[0].id },
           replace: true,
         });
@@ -175,9 +169,7 @@ function IndexPage() {
   return (
     <main className="max-w-lg mx-auto px-4 py-20 text-center">
       <h1 className="text-4xl font-bold mb-6">🐾 Has the Dog Pooped?</h1>
-      <p className="text-gray-400 mb-4">
-        You have no dogs yet. Add one to get started!
-      </p>
+      <p className="text-gray-400 mb-4">You have no dogs yet. Add one to get started!</p>
       <button
         onClick={() => setShowCreateDog(true)}
         className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 transition-colors"
@@ -189,7 +181,7 @@ function IndexPage() {
           userId={userId}
           onCreated={(dog) => {
             void navigate({
-              to: "/dashboard/$dogId",
+              to: '/dashboard/$dogId',
               params: { dogId: dog.id },
             });
           }}
