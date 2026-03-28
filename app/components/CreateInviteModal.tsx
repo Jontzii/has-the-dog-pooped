@@ -64,14 +64,14 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors cursor-pointer"
+                className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting || !email.trim()}
-                className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
               >
                 {submitting ? 'Creating…' : 'Create Invite'}
               </button>
@@ -89,14 +89,14 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
               <button
                 onClick={() => void handleCopy()}
                 title="Copy code"
-                className="text-sm text-amber-600 hover:text-amber-800 font-medium shrink-0 cursor-pointer"
+                className="text-sm text-amber-600 hover:text-amber-800 font-medium shrink-0"
               >
                 {copied ? '✓ Copied' : '📋 Copy'}
               </button>
             </div>
             <button
               onClick={onClose}
-              className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm cursor-pointer"
+              className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
             >
               Done
             </button>

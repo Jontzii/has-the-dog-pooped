@@ -175,13 +175,13 @@ function DashboardPage() {
           <div className="flex flex-col gap-3 items-center">
             <button
               onClick={() => setShowCreateDog(true)}
-              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors cursor-pointer"
+              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
             >
               🐶 Add a Dog
             </button>
             <button
               onClick={() => setShowJoinDog(true)}
-              className="border border-amber-400 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors cursor-pointer"
+              className="border border-amber-400 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
             >
               🔗 Join with Invite Code
             </button>
