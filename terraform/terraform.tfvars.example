@@ -1,0 +1,11 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# The terraform.tfvars file is gitignored so that secrets stay out of version control.
+
+# Hostname assigned to the server (must be a valid DNS label).
+hostname = "has-the-dog-pooped"
+
+# One or more SSH public keys that will be authorized on the server.
+# Generate a key pair with: ssh-keygen -t ed25519 -C "your@email.com"
+ssh_public_keys = [
+  "ssh-ed25519 AAAA... your_key_comment",
+]
