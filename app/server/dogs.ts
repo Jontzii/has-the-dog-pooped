@@ -41,34 +41,6 @@ export const getDogMembers = createServerFn({ method: 'GET' })
     });
   });
 
-export const addDogMember = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => data as { dogId: string; userName: string; actingUserId: number })
-  .handler(async ({ data }) => {
-    // Only admins can add members
-    const actor = await prisma.dogUser.findUnique({
-      where: {
-        userId_dogId: { userId: data.actingUserId, dogId: data.dogId },
-      },
-    });
-    if (!actor || actor.role !== 'ADMIN') {
-      throw new Error('Only admins can add members');
-    }
-
-    // Find or create the user by name
-    const name = data.userName.trim();
-    let user = await prisma.user.findFirst({ where: { name } });
-    if (!user) {
-      user = await prisma.user.create({ data: { name } });
-    }
-
-    // Add them as a member if not already
-    return await prisma.dogUser.upsert({
-      where: { userId_dogId: { userId: user.id, dogId: data.dogId } },
-      create: { userId: user.id, dogId: data.dogId, role: 'MEMBER' },
-      update: {},
-    });
-  });
-
 export const removeDogMember = createServerFn({ method: 'POST' })
   .inputValidator(
     (data: unknown) =>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getDogMembers, addDogMember, removeDogMember, updateMemberRole, deleteDog } from '~/server/dogs';
+import { getDogMembers, removeDogMember, updateMemberRole, deleteDog } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
 import { CreateInviteModal } from '~/components/CreateInviteModal';
 
@@ -21,8 +21,6 @@ interface SettingsPanelProps {
 export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPanelProps) {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
-  const [addName, setAddName] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -39,24 +37,6 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
   useEffect(() => {
     void loadMembers();
   }, [loadMembers]);
-
-  async function handleAdd(e: React.FormEvent) {
-    e.preventDefault();
-    if (!addName.trim()) return;
-    setSubmitting(true);
-    setError('');
-    try {
-      await addDogMember({
-        data: { dogId: dog.id, userName: addName.trim(), actingUserId: userId },
-      });
-      setAddName('');
-      await loadMembers();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to add member');
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   async function handleRemove(targetUserId: number) {
     try {
@@ -147,25 +127,6 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
         )}
 
         {error && <p className="text-red-500 text-xs mb-3 bg-red-50 rounded p-2">{error}</p>}
-
-        {isAdmin && (
-          <form onSubmit={handleAdd} className="flex gap-2 mt-2">
-            <input
-              type="text"
-              placeholder="Add by name…"
-              value={addName}
-              onChange={(e) => setAddName(e.target.value)}
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-            <button
-              type="submit"
-              disabled={submitting || !addName.trim()}
-              className="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white text-sm font-medium rounded-lg px-3 py-1.5 transition-colors"
-            >
-              Add
-            </button>
-          </form>
-        )}
 
         {isAdmin && (
           <button
