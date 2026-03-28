@@ -12,19 +12,16 @@ const FOOD_TYPE_LABELS: Record<FoodType, string> = {
   other: 'Other',
 };
 
-function toLocalDatetimeValue(date: Date): string {
+function toLocalTimeValue(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
-  return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-    `T${pad(date.getHours())}:${pad(date.getMinutes())}`
-  );
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
 export function FeedingForm({ onSubmit, submitting }: FeedingFormProps) {
   const [amountStr, setAmountStr] = useState('');
   const [foodType, setFoodType] = useState<FoodType>('dry_food');
   const [note, setNote] = useState('');
-  const [givenAt, setGivenAt] = useState(() => toLocalDatetimeValue(new Date()));
+  const [givenAt, setGivenAt] = useState(() => toLocalTimeValue(new Date()));
   const [errors, setErrors] = useState<{ amount?: string }>({});
 
   function validate(): boolean {
@@ -41,15 +38,18 @@ export function FeedingForm({ onSubmit, submitting }: FeedingFormProps) {
     e.preventDefault();
     if (!validate()) return;
     const trimmedNote = note.trim();
+    const today = new Date();
+    const [hours, minutes] = givenAt.split(':').map(Number);
+    today.setHours(hours ?? 0, minutes ?? 0, 0, 0);
     onSubmit({
       amountGrams: Math.round(Number(amountStr)),
       foodType,
       note: foodType === 'other' && trimmedNote ? trimmedNote : undefined,
-      givenAt: new Date(givenAt).toISOString(),
+      givenAt: today.toISOString(),
     });
     setAmountStr('');
     setNote('');
-    setGivenAt(toLocalDatetimeValue(new Date()));
+    setGivenAt(toLocalTimeValue(new Date()));
     setErrors({});
   }
 
@@ -103,7 +103,7 @@ export function FeedingForm({ onSubmit, submitting }: FeedingFormProps) {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">When was it given?</label>
             <input
-              type="datetime-local"
+              type="time"
               value={givenAt}
               onChange={(e) => setGivenAt(e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
