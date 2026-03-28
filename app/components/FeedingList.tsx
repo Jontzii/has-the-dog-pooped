@@ -123,7 +123,11 @@ export function FeedingList({ dogId, refreshKey }: FeedingListProps) {
               </div>
               <ul className="space-y-2">
                 {group.entries.map((entry) => (
-                  <FeedingItem key={entry.id} entry={entry} />
+                  <FeedingItem
+                    key={entry.id}
+                    entry={entry}
+                    onDelete={(id) => setEntries((prev) => prev.filter((e) => e.id !== id))}
+                  />
                 ))}
               </ul>
             </div>
