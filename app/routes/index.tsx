@@ -72,10 +72,7 @@ function IndexPage() {
             Hi, <strong>{userName}</strong>!
           </span>
         </span>
-        <button
-          onClick={() => void clearUser()}
-          className="text-xs text-gray-400 hover:text-gray-600 underline"
-        >
+        <button onClick={() => void clearUser()} className="text-xs text-gray-400 hover:text-gray-600 underline">
           Sign out
         </button>
       </div>
