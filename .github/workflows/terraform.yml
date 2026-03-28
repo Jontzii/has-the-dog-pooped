@@ -1,0 +1,34 @@
+name: Terraform
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'terraform/**'
+  pull_request:
+    branches: ['main']
+    paths:
+      - 'terraform/**'
+
+permissions:
+  contents: read
+
+jobs:
+  tflint:
+    name: TFLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
+
+      - name: Init TFLint
+        run: tflint --init
+        working-directory: terraform
+
+      - name: Run TFLint
+        run: tflint -f compact
+        working-directory: terraform
