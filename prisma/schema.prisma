@@ -10,12 +10,12 @@ datasource db {
 }
 
 model User {
-  id             Int              @id @default(autoincrement())
+  id             Int            @id @default(autoincrement())
   name           String
-  email          String?          @unique
-  googleId       String?          @unique
+  email          String?        @unique
+  googleId       String?        @unique
   picture        String?
-  createdAt      DateTime         @default(now())
+  createdAt      DateTime       @default(now())
   dogs           DogUser[]
   sessions       Session[]
   feedingEntries FeedingEntry[]
@@ -64,7 +64,7 @@ model DogUser {
 
 model Entry {
   id        Int      @id @default(autoincrement())
-  type      String   // "poop" | "feed"
+  type      String // "poop" | "feed"
   note      String?
   createdAt DateTime @default(now())
   dogId     String?
@@ -76,7 +76,7 @@ model FeedingEntry {
   dogId       String?
   userId      Int
   amountGrams Int
-  foodType    String   // "dry_food" | "wet_food" | "other"
+  foodType    String // "dry_food" | "wet_food" | "other"
   note        String?
   givenAt     DateTime @default(now())
   createdAt   DateTime @default(now())
@@ -88,9 +88,9 @@ model PoopEntry {
   id         Int      @id @default(autoincrement())
   dogId      String?
   userId     Int
-  poopType   String   // "firm_normal" | "soft_runny" | "diarrhea" | "hard_constipated"
+  poopType   String // "firm_normal" | "soft_runny" | "diarrhea" | "hard_constipated"
   note       String?
-  occurredAt  DateTime @default(now())
+  occurredAt DateTime @default(now())
   createdAt  DateTime @default(now())
   dog        Dog?     @relation(fields: [dogId], references: [id])
   user       User     @relation(fields: [userId], references: [id])
