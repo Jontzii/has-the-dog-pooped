@@ -52,7 +52,7 @@ export function PoopForm({ onSubmit, submitting }: PoopFormProps) {
               value={time}
               onChange={(e) => setTime(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="w-full appearance-none border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
           </div>
 

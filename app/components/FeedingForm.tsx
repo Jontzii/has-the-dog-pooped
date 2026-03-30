@@ -106,7 +106,7 @@ export function FeedingForm({ onSubmit, submitting }: FeedingFormProps) {
               type="time"
               value={givenAt}
               onChange={(e) => setGivenAt(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+              className="w-full appearance-none border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
             />
           </div>
 
