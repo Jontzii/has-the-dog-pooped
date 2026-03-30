@@ -12,14 +12,11 @@
 # Requirements:
 #   - Docker must be installed and running.
 #
-# What this script does (cloud-equivalent SQL commands are documented
-# inline so you can reproduce the setup on a real PostgreSQL instance):
-#
-#   CREATE USER htdp_user WITH PASSWORD '<password>';
-#   CREATE DATABASE htdp OWNER htdp_user;
-#   GRANT ALL PRIVILEGES ON DATABASE htdp TO htdp_user;
-#   -- Connect to the htdp database, then:
-#   GRANT ALL ON SCHEMA public TO htdp_user;
+# What this script does:
+#   Sets POSTGRES_USER / POSTGRES_DB so the official PostgreSQL image
+#   creates the user and database automatically on first startup.
+#   scripts/init-db.sql is mounted into docker-entrypoint-initdb.d/ and
+#   runs once to install extensions and grant schema permissions.
 # -----------------------------------------------------------------------
 set -euo pipefail
 
@@ -60,38 +57,22 @@ if docker inspect "$CONTAINER_NAME" > /dev/null 2>&1; then
   fi
 else
   echo "Creating new container '$CONTAINER_NAME' with PostgreSQL $POSTGRES_VERSION..."
+  # POSTGRES_USER / POSTGRES_DB tell the official image to create the user
+  # and database automatically. The init script (init-db.sql) handles any
+  # additional setup (extensions, schema grants) on first startup.
   docker run -d \
     --name "$CONTAINER_NAME" \
+    -e POSTGRES_USER="$DB_USER" \
     -e POSTGRES_PASSWORD="$DB_PASSWORD" \
+    -e POSTGRES_DB="$DB_NAME" \
     -p "${HOST_PORT}:5432" \
+    -v "$(pwd)/scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro" \
     "postgres:${POSTGRES_VERSION}-alpine"
 
   echo "Waiting for PostgreSQL to be ready..."
-  until docker exec "$CONTAINER_NAME" pg_isready -U postgres -q; do
+  until docker exec "$CONTAINER_NAME" pg_isready -U "$DB_USER" -d "$DB_NAME" -q; do
     sleep 1
   done
-
-  # ------------------------------------------------------------------
-  # Provision the database and user
-  #
-  # Equivalent SQL to run on a real PostgreSQL instance:
-  #
-  #   CREATE USER htdp_user WITH PASSWORD '<password>';
-  #   CREATE DATABASE htdp OWNER htdp_user;
-  #   GRANT ALL PRIVILEGES ON DATABASE htdp TO htdp_user;
-  #
-  # Then connect to the htdp database (\c htdp) and run:
-  #   GRANT ALL ON SCHEMA public TO htdp_user;
-  # ------------------------------------------------------------------
-  echo "Creating database '$DB_NAME' and user '$DB_USER'..."
-  docker exec "$CONTAINER_NAME" psql -U postgres -c \
-    "CREATE USER ${DB_USER} WITH PASSWORD '${DB_PASSWORD}';"
-  docker exec "$CONTAINER_NAME" psql -U postgres -c \
-    "CREATE DATABASE ${DB_NAME} OWNER ${DB_USER};"
-  docker exec "$CONTAINER_NAME" psql -U postgres -c \
-    "GRANT ALL PRIVILEGES ON DATABASE ${DB_NAME} TO ${DB_USER};"
-  docker exec "$CONTAINER_NAME" psql -U postgres -d "$DB_NAME" -c \
-    "GRANT ALL ON SCHEMA public TO ${DB_USER};"
 fi
 
 DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@localhost:${HOST_PORT}/${DB_NAME}"

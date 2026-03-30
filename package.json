@@ -10,13 +10,16 @@
     "dev": "vite dev",
     "build": "vite build",
     "start": "vite preview",
+    "start:prod": "node ./.output/server/index.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.6.0",
@@ -25,7 +28,6 @@
     "@tanstack/react-start": "^1.167.12",
     "arctic": "3.7.0",
     "pg": "^8.20.0",
-    "prisma": "^7.6.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
@@ -49,6 +51,8 @@
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.57.2",
     "vite": "^8.0.3",
-    "vitest": "^4.1.2"
+    "vitest": "^4.1.2",
+    "nitro": "^3.0.260311-beta",
+    "prisma": "^7.6.0"
   }
 }

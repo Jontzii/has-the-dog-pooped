@@ -37,7 +37,7 @@ resource "upcloud_server" "server_01" {
 
 # ---------------------------------------------------------------------------
 # Firewall
-# Allow inbound SSH and HTTPS; drop everything else.
+# Allow inbound SSH, HTTP (certbot), and HTTPS; drop everything else.
 # ---------------------------------------------------------------------------
 resource "upcloud_firewall_rules" "server_01" {
   server_id = upcloud_server.server_01.id
@@ -50,6 +50,16 @@ resource "upcloud_firewall_rules" "server_01" {
     destination_port_start = "22"
     destination_port_end   = "22"
     comment                = "Allow SSH"
+  }
+
+  firewall_rule {
+    direction              = "in"
+    action                 = "accept"
+    protocol               = "tcp"
+    family                 = "IPv4"
+    destination_port_start = "80"
+    destination_port_end   = "80"
+    comment                = "Allow HTTP (certbot ACME + redirect)"
   }
 
   firewall_rule {

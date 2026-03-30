@@ -1,0 +1,15 @@
+node_modules
+.git
+.github
+.env
+.env.*
+!.env.example
+.local-db-password
+.output
+.vinxi
+dist
+terraform
+*.tfstate
+*.tfstate.backup
+*.md
+LICENSE
