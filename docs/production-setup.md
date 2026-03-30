@@ -7,6 +7,12 @@ projects on the same machine using hostname-based routing.
 ## Architecture Overview
 
 ```
+  GitHub Actions (CD)
+   │  Build → push to GHCR
+   ▼
+ ghcr.io/jontzii/has-the-dog-pooped:latest
+   ▲
+   │  (polls every 5 min)
 Internet
    │
    ▼
@@ -26,12 +32,18 @@ Internet
 │       │  ┌──────────────┐  │                         │
 │       │  │  app (:3000)  │  │                         │
 │       │  │  Node.js 24   │  │                         │
+│       │  │  (from GHCR)  │  │                         │
 │       │  └──────┬───────┘  │                         │
 │       │         │          │                         │
 │       │  ┌──────▼───────┐  │                         │
 │       │  │  db (:5432)   │  │                         │
 │       │  │  PostgreSQL   │  │                         │
 │       │  │  16-alpine    │  │                         │
+│       │  └──────────────┘  │                         │
+│       │                    │                         │
+│       │  ┌──────────────┐  │                         │
+│       │  │  watchtower   │  │                         │
+│       │  │  auto-update  │  │                         │
 │       │  └──────────────┘  │                         │
 │       └────────────────────┘                         │
 │                                                      │
@@ -41,12 +53,23 @@ Internet
 
 ### Key Components
 
-| Component  | Role                                           | Runs as            |
-| ---------- | ---------------------------------------------- | ------------------- |
-| Nginx      | Reverse proxy, TLS termination, hostname routing | Host systemd service |
-| App        | TanStack Start / Nitro Node.js server          | Docker container    |
-| PostgreSQL | Database                                       | Docker container    |
-| Certbot    | TLS certificate provisioning & renewal         | Host CLI + timer    |
+| Component  | Role                                                  | Runs as              |
+| ---------- | ----------------------------------------------------- | -------------------- |
+| Nginx      | Reverse proxy, TLS termination, hostname routing      | Host systemd service |
+| App        | TanStack Start / Nitro Node.js server (pulled from GHCR) | Docker container  |
+| PostgreSQL | Database                                              | Docker container     |
+| Watchtower | Polls GHCR and auto-restarts the app on new images    | Docker container (standalone, shared across projects) |
+| Certbot    | TLS certificate provisioning & renewal                | Host CLI + timer     |
+
+### Deployment Flow
+
+1. Code is merged to the `prod` branch.
+2. The **GitHub Actions CD workflow** (`.github/workflows/cd.yml`) builds the
+   Docker image and pushes it to `ghcr.io/jontzii/has-the-dog-pooped:latest`.
+3. **Watchtower** on the VM detects the new image (polling every 5 minutes),
+   pulls it, and restarts the app container automatically.
+4. The app container runs `prisma migrate deploy` on startup, applying any
+   pending database migrations before the server starts.
 
 ---
 
@@ -194,36 +217,29 @@ systemctl reload nginx' | sudo tee /etc/letsencrypt/renewal-hooks/post/reload-ng
 sudo chmod +x /etc/letsencrypt/renewal-hooks/post/reload-nginx.sh
 ```
 
-### 9. Build and Start the Application
+### 9. Start the Application
 
 ```bash
 cd /opt/htdp
 
-# Build and start all services
-docker compose -f docker-compose.prod.yml up -d --build
+# Pull the latest image and start all services.
+# The app image is pulled from GHCR — no local build needed.
+docker compose -f docker-compose.prod.yml up -d
 
 # Verify containers are running
 docker compose -f docker-compose.prod.yml ps
 ```
 
-### 10. Apply the Database Schema
+On first startup:
 
-```bash
-# Run Prisma migrations against the running database.
-# Use the app container (which already has the Prisma CLI) or run it
-# from the host if Node.js is installed:
-docker compose -f docker-compose.prod.yml exec app \
-  npx prisma db push --schema=./prisma/schema.prisma
+- The PostgreSQL container runs the init script
+  (`scripts/init-db.sql` → `/docker-entrypoint-initdb.d/`) to install
+  required extensions.
+- The app container runs `prisma migrate deploy` (see the `CMD` in the
+  Dockerfile) to create all database tables before starting the server.
+- Watchtower starts polling GHCR for new app images every 5 minutes.
 
-# Alternatively, from the host (requires Node.js and yarn):
-# DATABASE_URL="postgresql://htdp_user:<password>@localhost:5432/htdp" yarn db:push
-```
-
-> **Note:** The database is only accessible from within the Docker network
-> (not exposed to the host by default). Use `docker compose exec` to run
-> commands inside the container.
-
-### 11. Verify
+### 10. Verify
 
 Open <https://htdp.jontzi.com> in a browser. You should see the app loading
 with a valid SSL certificate.
@@ -234,18 +250,20 @@ with a valid SSL certificate.
 
 ### Updating the Application
 
+Application updates are **fully automatic**:
+
+1. Merge changes to the `prod` branch.
+2. GitHub Actions builds a new Docker image and pushes it to GHCR.
+3. Watchtower detects the new image and restarts the app container.
+4. On startup the app runs `prisma migrate deploy` to apply any new
+   database migrations.
+
+To force an immediate update without waiting for the Watchtower poll:
+
 ```bash
 cd /opt/htdp
-
-# Pull latest changes
-git pull origin main
-
-# Rebuild and restart
-docker compose -f docker-compose.prod.yml up -d --build
-
-# If the Prisma schema changed, apply it:
-docker compose -f docker-compose.prod.yml exec app \
-  npx prisma db push --schema=./prisma/schema.prisma
+docker compose -f docker-compose.prod.yml pull htdp_app
+docker compose -f docker-compose.prod.yml up -d htdp_app
 ```
 
 ### Viewing Logs
@@ -255,7 +273,10 @@ docker compose -f docker-compose.prod.yml exec app \
 docker compose -f docker-compose.prod.yml logs -f
 
 # App only
-docker compose -f docker-compose.prod.yml logs -f app
+docker compose -f docker-compose.prod.yml logs -f htdp_app
+
+# Watchtower
+docker compose -f docker-compose.prod.yml logs -f watchtower
 
 # Nginx
 sudo journalctl -u nginx -f
@@ -273,7 +294,7 @@ BACKUP_DIR="/opt/htdp/backups"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 mkdir -p "$BACKUP_DIR"
 
-docker compose -f /opt/htdp/docker-compose.prod.yml exec -T db \
+docker compose -f /opt/htdp/docker-compose.prod.yml exec -T htdp_db \
   pg_dump -U htdp_user htdp | gzip > "$BACKUP_DIR/htdp-$TIMESTAMP.sql.gz"
 
 # Keep only the last 14 days of backups
