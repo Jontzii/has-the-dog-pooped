@@ -15,16 +15,16 @@ services:
   htdp_app:
     image: ghcr.io/jontzii/has-the-dog-pooped:latest
     labels:
-      - "com.centurylinklabs.watchtower.scope=htdp"
+      - 'com.centurylinklabs.watchtower.scope=htdp'
     ports:
-      - "127.0.0.1:3000:3000"
+      - '127.0.0.1:3000:3000'
     environment:
       # DATABASE_URL is constructed automatically from POSTGRES_PASSWORD.
       # Do NOT set DATABASE_URL separately in .env — the compose file builds it.
-      DATABASE_URL: "postgresql://htdp_user:${POSTGRES_PASSWORD}@htdp_db:5432/htdp"
-      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID}"
-      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET}"
-      APP_URL: "https://htdp.jontzi.com"
+      DATABASE_URL: 'postgresql://htdp_user:${POSTGRES_PASSWORD}@htdp_db:5432/htdp'
+      GOOGLE_CLIENT_ID: '${GOOGLE_CLIENT_ID}'
+      GOOGLE_CLIENT_SECRET: '${GOOGLE_CLIENT_SECRET}'
+      APP_URL: 'https://htdp.jontzi.com'
     depends_on:
       htdp_db:
         condition: service_healthy
@@ -38,10 +38,10 @@ services:
       - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
     environment:
       POSTGRES_USER: htdp_user
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_PASSWORD: '${POSTGRES_PASSWORD}'
       POSTGRES_DB: htdp
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U htdp_user -d htdp"]
+      test: ['CMD-SHELL', 'pg_isready -U htdp_user -d htdp']
       interval: 5s
       timeout: 5s
       retries: 5

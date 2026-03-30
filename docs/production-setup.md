@@ -361,11 +361,11 @@ Nginx routes each hostname to the correct Docker container based on the
 
 The UpCloud firewall (managed via Terraform in `terraform/main.tf`) allows:
 
-| Port | Protocol | Purpose                          |
-| ---- | -------- | -------------------------------- |
-| 22   | TCP      | SSH                              |
-| 80   | TCP      | HTTP (certbot ACME + redirect)   |
-| 443  | TCP      | HTTPS                            |
+| Port | Protocol | Purpose                        |
+| ---- | -------- | ------------------------------ |
+| 22   | TCP      | SSH                            |
+| 80   | TCP      | HTTP (certbot ACME + redirect) |
+| 443  | TCP      | HTTPS                          |
 
 All other inbound traffic is dropped.
 
