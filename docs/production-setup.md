@@ -17,33 +17,33 @@ Internet
    │
    ▼
 ┌──────────────────────────────────────────────────────┐
-│  UpCloud VM  (1 vCPU · 1 GB RAM · Ubuntu 24.04 LTS) │
+│  UpCloud VM  (1 vCPU · 1 GB RAM · Ubuntu 24.04 LTS)  │
 │                                                      │
 │  ┌──────────────────────────────────────────┐        │
 │  │  Nginx (host-level reverse proxy)        │        │
 │  │  • TLS termination (Let's Encrypt)       │        │
 │  │  • Hostname routing                      │        │
-│  │  • htdp.jontzi.com → 127.0.0.1:3000     │        │
+│  │  • htdp.jontzi.com → 127.0.0.1:3000               │
 │  │  • (future projects → other ports)       │        │
 │  └──────────────┬───────────────────────────┘        │
-│                 │                                     │
+│                 │                                    │
 │       ┌─────────▼──────────┐                         │
 │       │  Docker Compose    │                         │
 │       │  ┌──────────────┐  │                         │
-│       │  │  app (:3000)  │  │                         │
-│       │  │  Node.js 24   │  │                         │
-│       │  │  (from GHCR)  │  │                         │
+│       │  │  app (:3000) │  │                         │
+│       │  │  Node.js 24  │  │                         │
+│       │  │  (from GHCR) │  │                         │
 │       │  └──────┬───────┘  │                         │
 │       │         │          │                         │
 │       │  ┌──────▼───────┐  │                         │
-│       │  │  db (:5432)   │  │                         │
-│       │  │  PostgreSQL   │  │                         │
-│       │  │  16-alpine    │  │                         │
+│       │  │  db (:5432)  │  │                         │
+│       │  │  PostgreSQL  │  │                         │
+│       │  │  16-alpine   │  │                         │
 │       │  └──────────────┘  │                         │
 │       │                    │                         │
 │       │  ┌──────────────┐  │                         │
-│       │  │  watchtower   │  │                         │
-│       │  │  auto-update  │  │                         │
+│       │  │  watchtower  │  │                         │
+│       │  │  auto-update │  │                         │
 │       │  └──────────────┘  │                         │
 │       └────────────────────┘                         │
 │                                                      │
@@ -53,13 +53,13 @@ Internet
 
 ### Key Components
 
-| Component  | Role                                                  | Runs as              |
-| ---------- | ----------------------------------------------------- | -------------------- |
-| Nginx      | Reverse proxy, TLS termination, hostname routing      | Host systemd service |
-| App        | TanStack Start / Nitro Node.js server (pulled from GHCR) | Docker container  |
-| PostgreSQL | Database                                              | Docker container     |
-| Watchtower | Polls GHCR and auto-restarts the app on new images    | Docker container (standalone, shared across projects) |
-| Certbot    | TLS certificate provisioning & renewal                | Host CLI + timer     |
+| Component  | Role                                                     | Runs as                                               |
+| ---------- | -------------------------------------------------------- | ----------------------------------------------------- |
+| Nginx      | Reverse proxy, TLS termination, hostname routing         | Host systemd service                                  |
+| App        | TanStack Start / Nitro Node.js server (pulled from GHCR) | Docker container                                      |
+| PostgreSQL | Database                                                 | Docker container                                      |
+| Watchtower | Polls GHCR and auto-restarts the app on new images       | Docker container (standalone, shared across projects) |
+| Certbot    | TLS certificate provisioning & renewal                   | Host CLI + timer                                      |
 
 ### Deployment Flow
 
