@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - prod
+  workflow_run:
+    workflows:
+      - 'Release Main to Prod'
+    types:
+      - completed
 
 env:
   REGISTRY: ghcr.io
