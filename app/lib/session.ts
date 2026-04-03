@@ -32,6 +32,14 @@ export async function deleteSession(token: string): Promise<void> {
   await prisma.session.delete({ where: { id: token } }).catch(() => undefined);
 }
 
+export async function getOrCreateDevUser() {
+  return await prisma.user.upsert({
+    where: { email: 'dev@local' },
+    update: {},
+    create: { name: 'Dev User', email: 'dev@local' },
+  });
+}
+
 export function serializeSessionCookie(token: string): string {
   const maxAge = SESSION_DURATION_MS / 1000;
   return `${SESSION_COOKIE_NAME}=${token}; HttpOnly; Secure; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
