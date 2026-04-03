@@ -1,7 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useState, useEffect, useCallback } from 'react';
-import { addFeedingEntry } from '../server/feeding';
-import type { FoodType } from '../server/feeding';
 import { addPoopEntry } from '../server/poop';
 import type { PoopType } from '../server/poop';
 import { getDogsForUser } from '../server/dogs';
@@ -11,25 +9,17 @@ import { DogSelector } from '~/components/DogSelector';
 import { DogHeader } from '~/components/DogHeader';
 import { PoopForm } from '~/components/PoopForm';
 import { PoopList } from '~/components/PoopList';
-import { FeedingForm } from '~/components/FeedingForm';
-import { FeedingList } from '~/components/FeedingList';
 import { CreateDogModal } from '~/components/CreateDogModal';
 import { SettingsPanel } from '~/components/SettingsPanel';
 import { JoinDogModal } from '~/components/JoinDogModal';
 
-type Tab = 'poop' | 'feeding';
-
 export const Route = createFileRoute('/dashboard/$dogId')({
-  validateSearch: (search: Record<string, unknown>) => ({
-    tab: (search.tab === 'feeding' ? 'feeding' : 'poop') as Tab,
-  }),
   component: DashboardPage,
 });
 
 export function DashboardPage() {
   const navigate = useNavigate({ from: '/dashboard/$dogId' });
   const { dogId } = Route.useParams();
-  const { tab } = Route.useSearch();
   const { userId, hydrated, clearUser } = useUser();
 
   const [dogs, setDogs] = useState<DogOption[]>([]);
@@ -38,7 +28,6 @@ export function DashboardPage() {
   const [showSettings, setShowSettings] = useState(false);
   const [showJoinDog, setShowJoinDog] = useState(false);
   const [loadingDogs, setLoadingDogs] = useState(false);
-  const [feedingRefreshKey, setFeedingRefreshKey] = useState(0);
   const [poopRefreshKey, setPoopRefreshKey] = useState(0);
 
   // Redirect to onboarding once we know user is not authenticated
@@ -98,26 +87,6 @@ export function DashboardPage() {
     }
   }
 
-  async function handleAddFeeding(data: { amountGrams: number; foodType: FoodType; note?: string; givenAt: string }) {
-    if (!activeDog || !userId) return;
-    setSubmitting(true);
-    try {
-      await addFeedingEntry({
-        data: {
-          dogId: activeDog.id,
-          userId,
-          amountGrams: data.amountGrams,
-          foodType: data.foodType,
-          note: data.note,
-          givenAt: data.givenAt,
-        },
-      });
-      setFeedingRefreshKey((k) => k + 1);
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
   function handleDogDeleted() {
     setShowSettings(false);
     const remaining = dogs.filter((d) => d.id !== dogId);
@@ -161,7 +130,7 @@ export function DashboardPage() {
     <main className="max-w-lg mx-auto px-4 py-10">
       <header className="text-center mb-6">
         <h1 className="text-4xl font-bold mb-2">🐾 Has {activeDog?.name ?? 'the Dog'} Pooped?</h1>
-        <p className="text-gray-500 text-sm">Track your dog's bathroom breaks and feeding schedule.</p>
+        <p className="text-gray-500 text-sm">Track your dog's bathroom breaks.</p>
       </header>
 
       <DogSelector
@@ -183,37 +152,8 @@ export function DashboardPage() {
             onJoinWithCode={() => setShowJoinDog(true)}
           />
 
-          {/* Tab navigation */}
-          <div className="flex rounded-xl overflow-hidden border border-gray-200 mb-6">
-            <button
-              onClick={() => void navigate({ search: { tab: 'poop' } })}
-              className={`flex-1 py-2.5 text-sm font-medium transition-colors ${
-                tab === 'poop' ? 'bg-amber-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              💩 Poop Log
-            </button>
-            <button
-              onClick={() => void navigate({ search: { tab: 'feeding' } })}
-              className={`flex-1 py-2.5 text-sm font-medium transition-colors ${
-                tab === 'feeding' ? 'bg-green-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              🍖 Feeding
-            </button>
-          </div>
-
-          {tab === 'poop' ? (
-            <>
-              <PoopForm onSubmit={(data) => void handleAddPoop(data)} submitting={submitting} />
-              <PoopList dogId={dogId} refreshKey={poopRefreshKey} />
-            </>
-          ) : (
-            <>
-              <FeedingForm onSubmit={(data) => void handleAddFeeding(data)} submitting={submitting} />
-              <FeedingList dogId={dogId} refreshKey={feedingRefreshKey} />
-            </>
-          )}
+          <PoopForm onSubmit={(data) => void handleAddPoop(data)} submitting={submitting} />
+          <PoopList dogId={dogId} refreshKey={poopRefreshKey} />
         </>
       ) : (
         <div className="text-center py-16">
