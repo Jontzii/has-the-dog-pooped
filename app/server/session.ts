@@ -4,7 +4,7 @@ import { generateState, generateCodeVerifier } from 'arctic';
 import { createGoogleOAuth } from '~/lib/google-oauth';
 import { SESSION_COOKIE_NAME, validateSession, deleteSession, getOrCreateDevUser } from '~/lib/session';
 
-const isAuthDisabled = process.env.DISABLE_AUTH === 'true';
+const isAuthDisabled = process.env.DISABLE_AUTH === 'true' && process.env.NODE_ENV !== 'production';
 
 export const getSessionUser = createServerFn({ method: 'GET' }).handler(async () => {
   if (isAuthDisabled) {
