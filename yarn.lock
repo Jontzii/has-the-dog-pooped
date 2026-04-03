@@ -1030,7 +1030,7 @@
   resolved "https://registry.yarnpkg.com/@tanstack/history/-/history-1.161.6.tgz#9011182f021ef7c9a6a30148570e2b1b99a12d2d"
   integrity sha512-NaOGLRrddszbQj9upGat6HG/4TKvXLvu+osAIgfxPYA+eIvYKv8GKDJOrY2D3/U9MRnKfMWD7bU4jeD4xmqyIg==
 
-"@tanstack/react-router@1.168.7", "@tanstack/react-router@^1.168.7":
+"@tanstack/react-router@1.168.7":
   version "1.168.7"
   resolved "https://registry.yarnpkg.com/@tanstack/react-router/-/react-router-1.168.7.tgz#8266036d0471600aa558fa7d15eb760472e263f0"
   integrity sha512-fW/HvQja4PQeu9lsoyh+pXpZ0UXezbpQkkJvCuH6tHAaW3jvPkjh14lfadrNNiY+pXT7WiMTB3afGhTCC78PDQ==
@@ -1038,6 +1038,16 @@
     "@tanstack/history" "1.161.6"
     "@tanstack/react-store" "^0.9.3"
     "@tanstack/router-core" "1.168.6"
+    isbot "^5.1.22"
+
+"@tanstack/react-router@^1.168.10":
+  version "1.168.10"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-router/-/react-router-1.168.10.tgz#341af1f4028737597022e81eff639926cb1ea66d"
+  integrity sha512-/RmDlOwDkCug609KdPB3U+U1zmrtadJpvsmRg2zEn8TRCKRNri7dYZIjQZbNg8PgUiRL4T6njrZBV1ChzblNaA==
+  dependencies:
+    "@tanstack/history" "1.161.6"
+    "@tanstack/react-store" "^0.9.3"
+    "@tanstack/router-core" "1.168.9"
     isbot "^5.1.22"
 
 "@tanstack/react-start-client@1.166.22":
@@ -1086,6 +1096,16 @@
   version "1.168.6"
   resolved "https://registry.yarnpkg.com/@tanstack/router-core/-/router-core-1.168.6.tgz#9a7f8db55d36d135c68448ea8e0c4908f0e8624b"
   integrity sha512-okCno3pImpLFQMJ/4zqEIGjIV5yhxLGj0JByrzQDQehORN1y1q6lJUezT0KPK5qCQiKUApeWaboLPjgBVx1kaQ==
+  dependencies:
+    "@tanstack/history" "1.161.6"
+    cookie-es "^2.0.0"
+    seroval "^1.4.2"
+    seroval-plugins "^1.4.2"
+
+"@tanstack/router-core@1.168.9":
+  version "1.168.9"
+  resolved "https://registry.yarnpkg.com/@tanstack/router-core/-/router-core-1.168.9.tgz#c9b34e644b2686d49a7fae6fc15d711211209b67"
+  integrity sha512-18oeEwEDyXOIuO1VBP9ACaK7tYHZUjynGDCoUh/5c/BNhia9vCJCp9O0LfhZXOorDc/PmLSgvmweFhVmIxF10g==
   dependencies:
     "@tanstack/history" "1.161.6"
     cookie-es "^2.0.0"
