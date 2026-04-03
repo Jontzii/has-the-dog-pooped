@@ -7,7 +7,7 @@ vi.mock('@tanstack/react-router', () => ({
   createFileRoute: () => (opts: unknown) => ({
     ...(opts as object),
     useParams: () => ({ dogId: 'dog-abc' }),
-    useSearch: () => ({ tab: 'poop' as const }),
+    useSearch: () => ({}),
   }),
   useNavigate: () => () => Promise.resolve(),
 }));
@@ -26,14 +26,11 @@ vi.mock('../server/dogs', () => ({
   getDogsForUser: vi.fn(),
 }));
 vi.mock('../server/poop', () => ({ addPoopEntry: vi.fn() }));
-vi.mock('../server/feeding', () => ({ addFeedingEntry: vi.fn() }));
 
 vi.mock('~/components/DogSelector', () => ({ DogSelector: () => null }));
 vi.mock('~/components/DogHeader', () => ({ DogHeader: () => null }));
 vi.mock('~/components/PoopForm', () => ({ PoopForm: () => null }));
 vi.mock('~/components/PoopList', () => ({ PoopList: () => null }));
-vi.mock('~/components/FeedingForm', () => ({ FeedingForm: () => null }));
-vi.mock('~/components/FeedingList', () => ({ FeedingList: () => null }));
 vi.mock('~/components/CreateDogModal', () => ({ CreateDogModal: () => null }));
 vi.mock('~/components/SettingsPanel', () => ({ SettingsPanel: () => null }));
 vi.mock('~/components/JoinDogModal', () => ({ JoinDogModal: () => null }));
