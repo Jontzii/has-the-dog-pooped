@@ -82,9 +82,7 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
         ) : (
           <div>
             <p className="text-sm text-gray-600 mb-3">
-              {t('shareCode', { email }).split(email).flatMap((part, i) =>
-                i === 0 ? [part] : [<strong key="email">{email}</strong>, part],
-              )}
+              {t('shareCode', { email })}
             </p>
             <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 mb-4">
               <span className="text-2xl font-mono font-bold tracking-widest text-gray-800 flex-1 text-center">

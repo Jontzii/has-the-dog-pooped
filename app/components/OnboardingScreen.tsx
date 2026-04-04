@@ -21,6 +21,8 @@ export function OnboardingScreen() {
     }
   }
 
+  // t('termsAgreement') is called without vars so {{terms}} and {{privacy}} remain as
+  // literal split markers — this is intentional to insert the Link components inline.
   const termsAgreement = t('termsAgreement');
   const [beforeTerms, afterTerms] = termsAgreement.split('{{terms}}');
   const [betweenLinks, afterPrivacy] = (afterTerms ?? '').split('{{privacy}}');
