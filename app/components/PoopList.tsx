@@ -3,6 +3,7 @@ import type { PoopEntryWithUser } from '~/server/poop';
 import { getPoopEntries } from '~/server/poop';
 import { PoopItem } from './PoopItem';
 import { formatGroupHeader, getDateKey } from '~/lib/utils';
+import { useI18n } from '~/lib/i18n';
 
 interface DateGroup {
   key: string;
@@ -10,14 +11,17 @@ interface DateGroup {
   entries: PoopEntryWithUser[];
 }
 
-function groupByDate(entries: PoopEntryWithUser[]): DateGroup[] {
+function groupByDate(
+  entries: PoopEntryWithUser[],
+  labels: { today: string; yesterday: string },
+): DateGroup[] {
   const map = new Map<string, DateGroup>();
   for (const entry of entries) {
     const key = getDateKey(entry.occurredAt);
     if (!map.has(key)) {
       map.set(key, {
         key,
-        label: formatGroupHeader(entry.occurredAt),
+        label: formatGroupHeader(entry.occurredAt, labels),
         entries: [],
       });
     }
@@ -40,6 +44,7 @@ export function PoopList({ dogId, refreshKey }: PoopListProps) {
   const cursorRef = useRef<number | undefined>(undefined);
   const loadingRef = useRef(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const { t } = useI18n();
 
   const fetchPage = useCallback(
     async (reset = false) => {
@@ -98,14 +103,14 @@ export function PoopList({ dogId, refreshKey }: PoopListProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const groups = groupByDate(entries);
+  const groups = groupByDate(entries, { today: t('today'), yesterday: t('yesterday') });
 
   return (
     <section className="relative">
-      <h2 className="text-lg font-semibold mb-3">Poop History</h2>
+      <h2 className="text-lg font-semibold mb-3">{t('poopHistory')}</h2>
 
       {groups.length === 0 && !loading ? (
-        <p className="text-gray-400 text-center py-8">No poop events logged yet. Log the first one above!</p>
+        <p className="text-gray-400 text-center py-8">{t('noPoopEvents')}</p>
       ) : (
         <div className="space-y-6">
           {groups.map((group) => (
@@ -140,7 +145,7 @@ export function PoopList({ dogId, refreshKey }: PoopListProps) {
 
       {/* End of list */}
       {!hasMore && entries.length > 0 && (
-        <p className="text-center text-xs text-gray-400 py-4">No more entries to load.</p>
+        <p className="text-center text-xs text-gray-400 py-4">{t('noMoreEntries')}</p>
       )}
 
       {/* Scroll-to-top button */}

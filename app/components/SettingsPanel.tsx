@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { getDogMembers, removeDogMember, updateMemberRole, deleteDog } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
 import { CreateInviteModal } from '~/components/CreateInviteModal';
+import { useI18n } from '~/lib/i18n';
 
 interface Member {
   id: number;
@@ -25,6 +26,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [showInvite, setShowInvite] = useState(false);
+  const { t } = useI18n();
 
   const isAdmin = dog.role === 'ADMIN';
 
@@ -82,39 +84,39 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-        <h2 className="text-lg font-semibold mb-4">⚙️ Settings — {dog.name}</h2>
+        <h2 className="text-lg font-semibold mb-4">{t('settingsTitle', { name: dog.name })}</h2>
 
-        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">👥 Members</p>
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{t('membersSection')}</p>
 
         {loading ? (
-          <p className="text-gray-400 text-sm text-center py-4">Loading…</p>
+          <p className="text-gray-400 text-sm text-center py-4">{t('loading')}</p>
         ) : (
           <ul className="space-y-2 mb-4">
             {members.map((m) => (
               <li key={m.id} className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium flex-1 truncate">
                   {m.user.name}
-                  {m.userId === userId && <span className="text-gray-400 ml-1">(you)</span>}
+                  {m.userId === userId && <span className="text-gray-400 ml-1">{t('you')}</span>}
                 </span>
                 <span
                   className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                     m.role === 'ADMIN' ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'
                   }`}
                 >
-                  {m.role === 'ADMIN' ? '⭐ Admin' : 'Member'}
+                  {m.role === 'ADMIN' ? t('adminRole') : t('memberRole')}
                 </span>
                 {isAdmin && (
                   <div className="flex gap-1 shrink-0">
                     <button
                       onClick={() => void handleRoleToggle(m.userId, m.role)}
-                      title={m.role === 'ADMIN' ? 'Downgrade to Member' : 'Promote to Admin'}
+                      title={m.role === 'ADMIN' ? t('downgradeToMember') : t('promoteToAdmin')}
                       className="text-xs text-blue-500 hover:text-blue-700 underline"
                     >
                       {m.role === 'ADMIN' ? '↓' : '↑'}
                     </button>
                     <button
                       onClick={() => void handleRemove(m.userId)}
-                      title="Remove member"
+                      title={t('delete')}
                       className="text-xs text-red-400 hover:text-red-600"
                     >
                       ✕
@@ -133,7 +135,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
             onClick={() => setShowInvite(true)}
             className="mt-3 w-full border border-amber-300 hover:bg-amber-50 text-amber-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
           >
-            🔗 Invite Member
+            {t('inviteMember')}
           </button>
         )}
 
@@ -141,7 +143,7 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
           onClick={onClose}
           className="mt-4 w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
         >
-          Close
+          {t('close')}
         </button>
 
         {isAdmin && !showDeleteConfirm && (
@@ -149,28 +151,28 @@ export function SettingsPanel({ dog, userId, onClose, onDogDeleted }: SettingsPa
             onClick={() => setShowDeleteConfirm(true)}
             className="mt-2 w-full border border-red-300 hover:bg-red-50 text-red-600 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
           >
-            🗑️ Delete Dog
+            {t('deleteDog')}
           </button>
         )}
 
         {isAdmin && showDeleteConfirm && (
           <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-4">
-            <p className="text-sm text-red-700 font-medium mb-1">Delete {dog.name}?</p>
-            <p className="text-xs text-red-500 mb-3">This will permanently remove all entries and cannot be undone.</p>
+            <p className="text-sm text-red-700 font-medium mb-1">{t('deleteDogConfirm', { name: dog.name })}</p>
+            <p className="text-xs text-red-500 mb-3">{t('deleteDogWarning')}</p>
             <div className="flex gap-2">
               <button
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={deleting}
                 className="flex-1 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 font-medium rounded-lg px-3 py-1.5 text-sm transition-colors"
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 onClick={() => void handleConfirmDelete()}
                 disabled={deleting}
                 className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold rounded-lg px-3 py-1.5 text-sm transition-colors"
               >
-                {deleting ? 'Deleting…' : 'Delete'}
+                {deleting ? t('deleting') : t('delete')}
               </button>
             </div>
           </div>

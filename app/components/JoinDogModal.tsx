@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { joinDogWithInvite } from '~/server/dogs';
+import { useI18n } from '~/lib/i18n';
 
 interface JoinDogModalProps {
   userId: number;
@@ -11,6 +12,7 @@ export function JoinDogModal({ userId, onJoined, onClose }: JoinDogModalProps) {
   const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const { t } = useI18n();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -21,7 +23,7 @@ export function JoinDogModal({ userId, onJoined, onClose }: JoinDogModalProps) {
       const result = await joinDogWithInvite({ data: { code: code.trim(), userId } });
       onJoined(result.dogId);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to join. Please check the code and try again.');
+      setError(err instanceof Error ? err.message : t('somethingWentWrong'));
     } finally {
       setSubmitting(false);
     }
@@ -30,8 +32,8 @@ export function JoinDogModal({ userId, onJoined, onClose }: JoinDogModalProps) {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-        <h2 className="text-lg font-semibold mb-1">🐾 Join a Dog</h2>
-        <p className="text-xs text-gray-500 mb-4">Enter the 8-digit invite code you received.</p>
+        <h2 className="text-lg font-semibold mb-1">{t('joinADog')}</h2>
+        <p className="text-xs text-gray-500 mb-4">{t('enterInviteCode')}</p>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
@@ -50,14 +52,14 @@ export function JoinDogModal({ userId, onJoined, onClose }: JoinDogModalProps) {
               onClick={onClose}
               className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors"
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={submitting || code.length !== 8}
               className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
             >
-              {submitting ? 'Joining…' : 'Join'}
+              {submitting ? t('joiningButton') : t('joinButton')}
             </button>
           </div>
         </form>

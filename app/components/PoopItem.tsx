@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import type { PoopEntryWithUser } from '~/server/poop';
 import { deletePoopEntry } from '~/server/poop';
-import { POOP_TYPE_LABELS } from './PoopForm';
+import { POOP_TYPE_LABEL_KEYS } from './PoopForm';
 import { formatTime } from '~/lib/utils';
 import { useUser } from '~/lib/user-context';
+import { useI18n } from '~/lib/i18n';
+import type { PoopType } from '~/server/poop';
 
 interface PoopItemProps {
   entry: PoopEntryWithUser;
@@ -15,6 +17,11 @@ export function PoopItem({ entry, onDelete }: PoopItemProps) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const { t } = useI18n();
+
+  const poopType = entry.poopType as PoopType;
+  const labelKey = POOP_TYPE_LABEL_KEYS[poopType];
+  const poopTypeLabel = labelKey ? t(labelKey) : entry.poopType;
 
   async function handleConfirmDelete() {
     if (!userId) return;
@@ -37,7 +44,7 @@ export function PoopItem({ entry, onDelete }: PoopItemProps) {
         <div className="flex-1 min-w-0">
           <div className="flex items-baseline gap-2">
             <span className="font-semibold text-amber-700">
-              {POOP_TYPE_LABELS[entry.poopType as keyof typeof POOP_TYPE_LABELS] ?? entry.poopType}
+              {poopTypeLabel}
             </span>
           </div>
           {entry.note && <p className="text-sm text-gray-500 truncate">{entry.note}</p>}
@@ -57,7 +64,7 @@ export function PoopItem({ entry, onDelete }: PoopItemProps) {
       </div>
       {confirmDelete && (
         <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
-          <p className="text-xs text-red-700 font-medium mb-2">Delete this poop entry?</p>
+          <p className="text-xs text-red-700 font-medium mb-2">{t('deleteEntry')}</p>
           {deleteError && <p className="text-xs text-red-600 mb-2">{deleteError}</p>}
           <div className="flex gap-2">
             <button
@@ -68,14 +75,14 @@ export function PoopItem({ entry, onDelete }: PoopItemProps) {
               disabled={deleting}
               className="flex-1 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 font-medium rounded-lg px-3 py-1.5 text-xs transition-colors"
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               onClick={() => void handleConfirmDelete()}
               disabled={deleting}
               className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold rounded-lg px-3 py-1.5 text-xs transition-colors"
             >
-              {deleting ? 'Deleting…' : 'Delete'}
+              {deleting ? t('deleting') : t('delete')}
             </button>
           </div>
         </div>

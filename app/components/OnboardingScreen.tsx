@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { initiateGoogleOAuth } from '~/server/session';
+import { useI18n } from '~/lib/i18n';
+import { LanguageSelector } from '~/components/LanguageSelector';
 
 export function OnboardingScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const { t } = useI18n();
 
   async function handleGoogleSignIn() {
     setLoading(true);
@@ -13,15 +16,22 @@ export function OnboardingScreen() {
       const url = await initiateGoogleOAuth();
       window.location.href = url;
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError(t('somethingWentWrong'));
       setLoading(false);
     }
   }
 
+  const termsAgreement = t('termsAgreement');
+  const [beforeTerms, afterTerms] = termsAgreement.split('{{terms}}');
+  const [betweenLinks, afterPrivacy] = (afterTerms ?? '').split('{{privacy}}');
+
   return (
     <main className="max-w-sm mx-auto px-4 py-20 text-center">
-      <h1 className="text-4xl font-bold mb-3">🐾 Has the Dog Pooped?</h1>
-      <p className="text-gray-500 mb-8">Sign in to track your dog's bathroom breaks and feeding schedule.</p>
+      <div className="flex justify-end mb-4">
+        <LanguageSelector />
+      </div>
+      <h1 className="text-4xl font-bold mb-3">🐾 {t('appTitle')}</h1>
+      <p className="text-gray-500 mb-8">{t('appSubtitle')}</p>
       <div className="bg-white rounded-2xl shadow p-6">
         {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
         <button
@@ -49,19 +59,19 @@ export function OnboardingScreen() {
               />
             </svg>
           )}
-          {loading ? 'Redirecting…' : 'Sign in with Google'}
+          {loading ? t('redirecting') : t('signInWithGoogle')}
         </button>
       </div>
       <p className="text-gray-400 text-xs mt-6">
-        By signing in you agree to our{' '}
+        {beforeTerms}
         <Link to="/legal/terms" className="underline hover:text-gray-600">
-          Terms of Service
-        </Link>{' '}
-        and{' '}
-        <Link to="/legal/privacy" className="underline hover:text-gray-600">
-          Privacy Policy
+          {t('termsOfService')}
         </Link>
-        .
+        {betweenLinks}
+        <Link to="/legal/privacy" className="underline hover:text-gray-600">
+          {t('privacyPolicy')}
+        </Link>
+        {afterPrivacy}
       </p>
     </main>
   );

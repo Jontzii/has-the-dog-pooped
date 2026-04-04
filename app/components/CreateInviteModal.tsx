@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createDogInvite } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
+import { useI18n } from '~/lib/i18n';
 
 interface CreateInviteModalProps {
   dog: DogOption;
@@ -14,6 +15,7 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
   const [error, setError] = useState('');
   const [inviteCode, setInviteCode] = useState('');
   const [copied, setCopied] = useState(false);
+  const { t } = useI18n();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -26,7 +28,7 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
       });
       setInviteCode(invite.code);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create invite');
+      setError(err instanceof Error ? err.message : t('somethingWentWrong'));
     } finally {
       setSubmitting(false);
     }
@@ -45,15 +47,15 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-        <h2 className="text-lg font-semibold mb-1">🔗 Invite to {dog.name}</h2>
-        <p className="text-xs text-gray-500 mb-4">The invite code is valid for 1 hour and can only be used once.</p>
+        <h2 className="text-lg font-semibold mb-1">{t('inviteTo', { name: dog.name })}</h2>
+        <p className="text-xs text-gray-500 mb-4">{t('inviteCodeValid')}</p>
 
         {!inviteCode ? (
           <form onSubmit={handleSubmit}>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('emailAddress')}</label>
             <input
               type="email"
-              placeholder="friend@example.com"
+              placeholder={t('emailPlaceholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoFocus
@@ -66,21 +68,23 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
                 onClick={onClose}
                 className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors"
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 type="submit"
                 disabled={submitting || !email.trim()}
                 className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
               >
-                {submitting ? 'Creating…' : 'Create Invite'}
+                {submitting ? t('creating') : t('createInviteButton')}
               </button>
             </div>
           </form>
         ) : (
           <div>
             <p className="text-sm text-gray-600 mb-3">
-              Share this code with <strong>{email}</strong>:
+              {t('shareCode', { email }).split(email).flatMap((part, i) =>
+                i === 0 ? [part] : [<strong key="email">{email}</strong>, part],
+              )}
             </p>
             <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 mb-4">
               <span className="text-2xl font-mono font-bold tracking-widest text-gray-800 flex-1 text-center">
@@ -88,17 +92,17 @@ export function CreateInviteModal({ dog, userId, onClose }: CreateInviteModalPro
               </span>
               <button
                 onClick={() => void handleCopy()}
-                title="Copy code"
+                title={t('copy')}
                 className="text-sm text-amber-600 hover:text-amber-800 font-medium shrink-0"
               >
-                {copied ? '✓ Copied' : '📋 Copy'}
+                {copied ? t('copied') : t('copy')}
               </button>
             </div>
             <button
               onClick={onClose}
               className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors text-sm"
             >
-              Done
+              {t('done')}
             </button>
           </div>
         )}

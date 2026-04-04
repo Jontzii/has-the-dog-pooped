@@ -12,6 +12,7 @@ import { PoopList } from '~/components/PoopList';
 import { CreateDogModal } from '~/components/CreateDogModal';
 import { SettingsPanel } from '~/components/SettingsPanel';
 import { JoinDogModal } from '~/components/JoinDogModal';
+import { useI18n } from '~/lib/i18n';
 
 export const Route = createFileRoute('/dashboard/$dogId')({
   component: DashboardPage,
@@ -21,6 +22,7 @@ export function DashboardPage() {
   const navigate = useNavigate({ from: '/dashboard/$dogId' });
   const { dogId } = Route.useParams();
   const { userId, hydrated, clearUser } = useUser();
+  const { t } = useI18n();
 
   const [dogs, setDogs] = useState<DogOption[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -121,7 +123,7 @@ export function DashboardPage() {
   if (!hydrated || (loadingDogs && dogs.length === 0)) {
     return (
       <main className="max-w-lg mx-auto px-4 py-20 text-center">
-        <p className="text-gray-400">Loading…</p>
+        <p className="text-gray-400">{t('loading')}</p>
       </main>
     );
   }
@@ -129,8 +131,10 @@ export function DashboardPage() {
   return (
     <main className="max-w-lg mx-auto px-4 py-10">
       <header className="text-center mb-6">
-        <h1 className="text-4xl font-bold mb-2">🐾 Has {activeDog?.name ?? 'the Dog'} Pooped?</h1>
-        <p className="text-gray-500 text-sm">Track your dog's bathroom breaks.</p>
+        <h1 className="text-4xl font-bold mb-2">
+          🐾 {t('hasDogPooped', { name: activeDog?.name ?? 'the Dog' })}
+        </h1>
+        <p className="text-gray-500 text-sm">{t('trackBathroomBreaks')}</p>
       </header>
 
       <DogSelector
@@ -157,19 +161,19 @@ export function DashboardPage() {
         </>
       ) : (
         <div className="text-center py-16">
-          <p className="text-gray-400 mb-4">You have no dogs yet. Add one or join with an invite code!</p>
+          <p className="text-gray-400 mb-4">{t('noDogs')}</p>
           <div className="flex flex-col gap-3 items-center">
             <button
               onClick={() => setShowCreateDog(true)}
               className="bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
             >
-              🐶 Add a Dog
+              {t('addDog')}
             </button>
             <button
               onClick={() => setShowJoinDog(true)}
               className="border border-amber-400 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl px-6 py-3 w-full max-w-xs transition-colors"
             >
-              🔗 Join with Invite Code
+              {t('joinWithInviteCode')}
             </button>
           </div>
         </div>

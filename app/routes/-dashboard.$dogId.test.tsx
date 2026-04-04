@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { DashboardPage } from './dashboard.$dogId';
 import { getDogsForUser } from '../server/dogs';
+import { I18nProvider } from '~/lib/i18n';
 
 vi.mock('@tanstack/react-router', () => ({
   createFileRoute: () => (opts: unknown) => ({
@@ -35,13 +36,17 @@ vi.mock('~/components/CreateDogModal', () => ({ CreateDogModal: () => null }));
 vi.mock('~/components/SettingsPanel', () => ({ SettingsPanel: () => null }));
 vi.mock('~/components/JoinDogModal', () => ({ JoinDogModal: () => null }));
 
+function renderWithProviders(ui: React.ReactElement) {
+  return render(<I18nProvider>{ui}</I18nProvider>);
+}
+
 describe('DashboardPage heading', () => {
   beforeEach(() => {
     vi.mocked(getDogsForUser).mockResolvedValue([{ id: 'dog-abc', name: 'Buddy', role: 'ADMIN' }]);
   });
 
   it("shows the dog's name in the heading when a dog is selected", async () => {
-    render(<DashboardPage />);
+    renderWithProviders(<DashboardPage />);
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Has Buddy Pooped?');
     });
@@ -49,7 +54,7 @@ describe('DashboardPage heading', () => {
 
   it('falls back to "the Dog" in the heading when no dog is selected', async () => {
     vi.mocked(getDogsForUser).mockResolvedValue([]);
-    render(<DashboardPage />);
+    renderWithProviders(<DashboardPage />);
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Has the Dog Pooped?');
     });

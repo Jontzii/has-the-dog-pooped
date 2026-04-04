@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createDog } from '~/server/dogs';
 import type { DogOption } from '~/lib/dog-context';
+import { useI18n } from '~/lib/i18n';
 
 interface CreateDogModalProps {
   userId: number;
@@ -12,6 +13,7 @@ export function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalPro
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const { t } = useI18n();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -22,7 +24,7 @@ export function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalPro
       const dog = await createDog({ data: { name: name.trim(), userId } });
       onCreated({ id: dog.id, name: dog.name, role: 'ADMIN' });
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError(t('somethingWentWrong'));
     } finally {
       setSubmitting(false);
     }
@@ -31,11 +33,11 @@ export function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalPro
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-        <h2 className="text-lg font-semibold mb-4">🐶 Add a Dog</h2>
+        <h2 className="text-lg font-semibold mb-4">{t('addDogTitle')}</h2>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
-            placeholder="Dog's name"
+            placeholder={t('dogNamePlaceholder')}
             value={name}
             onChange={(e) => setName(e.target.value)}
             autoFocus
@@ -48,14 +50,14 @@ export function CreateDogModal({ userId, onCreated, onClose }: CreateDogModalPro
               onClick={onClose}
               className="flex-1 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl px-4 py-2 transition-colors"
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={submitting || !name.trim()}
               className="flex-1 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2 transition-colors"
             >
-              {submitting ? 'Creating…' : 'Create'}
+              {submitting ? t('creating') : t('create')}
             </button>
           </div>
         </form>

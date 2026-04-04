@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import appCss from '../styles/app.css?url';
 import { UserProvider } from '../lib/user-context';
+import { I18nProvider } from '../lib/i18n';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -28,9 +29,11 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body className="bg-gray-50 text-gray-900 min-h-screen">
-        <UserProvider>
-          <Outlet />
-        </UserProvider>
+        <I18nProvider>
+          <UserProvider>
+            <Outlet />
+          </UserProvider>
+        </I18nProvider>
         <Scripts />
       </body>
     </html>

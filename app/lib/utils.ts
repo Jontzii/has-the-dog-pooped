@@ -13,7 +13,10 @@ export function formatDateDDMMYYYY(date: Date | string): string {
   return `${day}.${month}.${year}`;
 }
 
-export function formatGroupHeader(date: Date | string): string {
+export function formatGroupHeader(
+  date: Date | string,
+  labels?: { today: string; yesterday: string },
+): string {
   const d = new Date(date);
   const dStr = formatDateDDMMYYYY(d);
   const today = new Date();
@@ -21,10 +24,10 @@ export function formatGroupHeader(date: Date | string): string {
   yesterday.setDate(today.getDate() - 1);
 
   if (d.toDateString() === today.toDateString()) {
-    return `Today (${dStr})`;
+    return `${labels?.today ?? 'Today'} (${dStr})`;
   }
   if (d.toDateString() === yesterday.toDateString()) {
-    return `Yesterday (${dStr})`;
+    return `${labels?.yesterday ?? 'Yesterday'} (${dStr})`;
   }
   return dStr;
 }

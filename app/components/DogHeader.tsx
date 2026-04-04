@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import type { DogOption } from '~/lib/dog-context';
+import { useI18n } from '~/lib/i18n';
 
 interface DogHeaderProps {
   dog: DogOption;
@@ -13,6 +14,7 @@ interface DogHeaderProps {
 export function DogHeader({ dog, dogs, onSelectDog, onOpenSettings, onCreateNew, onJoinWithCode }: DogHeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -67,17 +69,17 @@ export function DogHeader({ dog, dogs, onSelectDog, onOpenSettings, onCreateNew,
           onClick={onCreateNew}
           className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium rounded-lg px-3 py-1.5 transition-colors"
         >
-          + New Dog
+          {t('newDog')}
         </button>
         <button
           onClick={onJoinWithCode}
           className="text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium rounded-lg px-3 py-1.5 transition-colors"
         >
-          🔗 Join
+          {t('joinShort')}
         </button>
       </div>
       <button onClick={onOpenSettings} className="text-sm text-gray-500 hover:text-gray-700">
-        ⚙️ <span className="underline">Settings</span>
+        ⚙️ <span className="underline">{t('settings')}</span>
       </button>
     </div>
   );
