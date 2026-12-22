@@ -1,5 +1,7 @@
 # has-the-dog-pooped
 
+> **Note:** This app is no longer in active development.
+
 Simple app for tracking the poops (and feeding) of my dog.
 
 ## Prerequisites
