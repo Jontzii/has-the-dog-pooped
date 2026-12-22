@@ -28,7 +28,7 @@ COPY package.json yarn.lock ./
 
 # Since Prisma CLI is usually a devDependency, it gets removed above.
 # We explicitly add it back here so 'migrate deploy' works in production.
-RUN yarn add prisma
+RUN yarn add prisma@7.10.1
 
 # Re-generate the Prisma client so the binaries exist in this lean node_modules
 COPY prisma ./prisma
